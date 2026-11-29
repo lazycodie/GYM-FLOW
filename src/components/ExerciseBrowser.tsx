@@ -4,6 +4,7 @@ import type { ExerciseSummary } from "@/lib/meta";
 import { CATEGORIES, EQUIPMENT, LEVELS } from "@/lib/meta";
 import { CURATED_VIDEOS } from "@/data/videos";
 import ExerciseCard from "./ExerciseCard";
+import EquipmentIcon, { EQUIPMENT_LABEL } from "./EquipmentIcon";
 
 const PAGE = 36;
 
@@ -16,6 +17,7 @@ export default function ExerciseBrowser({
   const [level, setLevel] = useState("all");
   const [category, setCategory] = useState("all");
   const [videoOnly, setVideoOnly] = useState(false);
+  const [drawnOnly, setDrawnOnly] = useState(false);
   const [sort, setSort] = useState("relevance");
   const [limit, setLimit] = useState(PAGE);
 
@@ -27,6 +29,7 @@ export default function ExerciseBrowser({
       if (level !== "all" && e.level !== level) return false;
       if (category !== "all" && e.category !== category) return false;
       if (videoOnly && !CURATED_VIDEOS[e.id]) return false;
+      if (drawnOnly && !e.illus) return false;
       if (terms.length) {
         const hay = `${e.name} ${e.equipment} ${e.primaryMuscles.join(" ")} ${e.secondaryMuscles.join(" ")}`.toLowerCase();
         if (!terms.every((t) => hay.includes(t))) return false;
@@ -40,14 +43,15 @@ export default function ExerciseBrowser({
     else
       list.sort((a, b) =>
         Number(!!CURATED_VIDEOS[b.id]) - Number(!!CURATED_VIDEOS[a.id]) ||
+        Number(!!b.illus) - Number(!!a.illus) ||
         Number(b.mechanic === "compound") - Number(a.mechanic === "compound") ||
         Number(b.category === "strength") - Number(a.category === "strength") ||
         a.name.localeCompare(b.name));
     return list;
-  }, [items, q, muscle, equip, level, category, videoOnly, sort]);
+  }, [items, q, muscle, equip, level, category, videoOnly, drawnOnly, sort]);
 
   const availEquip = useMemo(() => EQUIPMENT.filter((x) => items.some((e) => e.equipment === x)), [items]);
-  const reset = () => { setQ(""); setMuscle(initialMuscle); setEquip([]); setLevel("all"); setCategory("all"); setVideoOnly(false); setLimit(PAGE); };
+  const reset = () => { setQ(""); setMuscle(initialMuscle); setEquip([]); setLevel("all"); setCategory("all"); setVideoOnly(false); setDrawnOnly(false); setLimit(PAGE); };
   const sel = "rounded-xl border border-line bg-panel-2 px-3 py-2 text-sm capitalize outline-none focus:border-accent";
 
   return (
@@ -84,11 +88,16 @@ export default function ExerciseBrowser({
             const on = equip.includes(x);
             return (
               <button key={x} onClick={() => setEquip(on ? equip.filter((y) => y !== x) : [...equip, x])}
-                className={`shrink-0 rounded-full border px-3 py-1 text-xs capitalize ${on ? "border-accent bg-accent text-accent-ink" : "border-line text-muted hover:text-fg"}`}>
-                {x}
+                aria-pressed={on}
+                className={`flex shrink-0 items-center gap-1 rounded-full border py-0.5 pl-0.5 pr-3 text-xs ${on ? "border-accent bg-accent/15 text-fg" : "border-line text-muted hover:text-fg"}`}>
+                <EquipmentIcon name={x} className="h-6 w-6" />{EQUIPMENT_LABEL[x]}
               </button>
             );
           })}
+          <button onClick={() => setDrawnOnly(!drawnOnly)} aria-pressed={drawnOnly}
+            className={`shrink-0 rounded-full border px-3 py-1 text-xs ${drawnOnly ? "border-accent bg-accent text-accent-ink" : "border-line text-muted hover:text-fg"}`}>
+            ✏️ Illustrated
+          </button>
           <button onClick={() => setVideoOnly(!videoOnly)}
             className={`shrink-0 rounded-full border px-3 py-1 text-xs ${videoOnly ? "border-hot bg-hot text-black" : "border-line text-muted hover:text-fg"}`}>
             ▶ Has video

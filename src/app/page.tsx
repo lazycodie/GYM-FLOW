@@ -1,88 +1,92 @@
 import Link from "next/link";
-import BodyMap from "@/components/BodyMap";
+import Anatomy from "@/components/Anatomy";
 import ExerciseCard from "@/components/ExerciseCard";
+import HomeBodyMap from "@/components/HomeBodyMap";
+import EquipmentIcon from "@/components/EquipmentIcon";
 import { CURATED_VIDEOS } from "@/data/videos";
-import {
-  ALL_MUSCLES, MUSCLE_GROUPS, exercises, exercisesForGroup, getExercise, imageUrl, summarize,
-} from "@/lib/exercises";
+import { allPrograms } from "@/lib/programData";
+import { ALL_MUSCLES, MUSCLE_GROUPS, exercises, exercisesForGroup, getExercise, summarize } from "@/lib/exercises";
 
 export default function Home() {
   const counts = Object.fromEntries(ALL_MUSCLES.map((m) => [m, exercises.filter((e) => e.primaryMuscles.includes(m)).length]));
-  const featured = Object.keys(CURATED_VIDEOS).map(getExercise).filter(Boolean).slice(0, 10).map((e) => summarize(e!));
+  const illustrated = exercises.filter((e) => e.illus).length;
+  const featured = Object.keys(CURATED_VIDEOS).map(getExercise).filter((e) => e?.illus).slice(0, 10).map((e) => summarize(e!));
+  const programs = allPrograms().slice(0, 3);
 
   return (
-    <div className="space-y-14">
-      <section className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr]">
+    <div className="space-y-16">
+      <section className="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr]">
         <div>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-accent">{exercises.length}+ exercises · free forever</p>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-accent">{exercises.length} exercises · {illustrated} illustrated · free</p>
           <h1 className="font-display text-5xl font-bold uppercase leading-[0.95] sm:text-6xl">
-            Train every muscle.<br /><span className="text-accent">Perfect every rep.</span>
+            Tap a muscle.<br /><span className="text-accent">See how to train it.</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted">
-            Tap a muscle on the body map to see every exercise that targets it — with animated demos, step-by-step
-            guided instructions, video tutorials, and a builder that turns them into a workout you can log.
+            Every exercise shown in pictures: animated drawings, step-by-step picture cards, and video, plus visual workout cards you can start or print.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/generator" className="btn-primary px-6 py-3 text-base">⚡ Build my workout</Link>
-            <Link href="/exercises" className="btn-ghost px-6 py-3 text-base">Browse library</Link>
+            <Link href="/programs" className="btn-ghost px-6 py-3 text-base">🖼 Visual workouts</Link>
           </div>
-          <dl className="mt-8 grid max-w-md grid-cols-3 gap-3 text-center">
-            {[["17", "muscles"], ["12", "equipment types"], ["3", "skill levels"]].map(([n, l]) => (
-              <div key={l} className="card p-3"><dt className="font-display text-2xl font-bold text-accent">{n}</dt><dd className="text-xs text-muted">{l}</dd></div>
+          <div className="mt-8 flex flex-wrap gap-2">
+            {["body only", "dumbbell", "barbell", "kettlebells", "cable", "machine", "bands"].map((x) => (
+              <span key={x} className="grid h-12 w-12 place-items-center rounded-xl border border-line bg-panel"><EquipmentIcon name={x} className="h-8 w-8" /></span>
             ))}
-          </dl>
+          </div>
         </div>
         <div className="card p-4 sm:p-6">
-          <BodyMap counts={counts} />
-          <p className="mt-2 text-center text-xs text-muted">Hover to preview · click a muscle to open it</p>
+          <HomeBodyMap counts={counts} />
         </div>
       </section>
 
       <section>
-        <h2 className="mb-5 font-display text-3xl font-bold uppercase">Workouts by muscle group</h2>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
-          {MUSCLE_GROUPS.map((g) => {
-            const list = exercisesForGroup(g);
-            const cover = list.find((e) => CURATED_VIDEOS[e.id]) ?? list[0];
-            return (
-              <Link key={g.slug} href={`/muscles/${g.slug}`} className="card group relative overflow-hidden">
-                <div className="aspect-[3/2] bg-white">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={imageUrl(cover.images[1] ?? cover.images[0])} alt="" className="h-full w-full object-contain transition duration-500 group-hover:scale-105" />
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-4">
-                  <h3 className="font-display text-2xl font-bold uppercase group-hover:text-accent">{g.name}</h3>
-                  <p className="text-xs text-white/70">{list.length} exercises · {g.blurb}</p>
-                </div>
-              </Link>
-            );
-          })}
+        <h2 className="mb-5 font-display text-3xl font-bold uppercase">Focus area</h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          {MUSCLE_GROUPS.map((g) => (
+            <Link key={g.slug} href={`/muscles/${g.slug}`} className="card group overflow-hidden transition hover:-translate-y-0.5 hover:border-hot/60">
+              <div className="aspect-square bg-gradient-to-b from-panel-2 to-bg p-2 transition duration-300 group-hover:scale-[1.04]">
+                <Anatomy primary={g.muscles} focus={g.muscles} label={g.name} />
+              </div>
+              <div className="flex items-baseline justify-between px-4 pb-4">
+                <h3 className="font-display text-2xl font-bold uppercase group-hover:text-hot">{g.name}</h3>
+                <span className="text-xs text-muted">{exercisesForGroup(g).length}</span>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
       <section>
         <div className="mb-5 flex items-end justify-between">
-          <h2 className="font-display text-3xl font-bold uppercase">Essential lifts with video</h2>
-          <Link href="/exercises" className="text-sm text-accent">See all →</Link>
+          <h2 className="font-display text-3xl font-bold uppercase">Visual workouts</h2>
+          <Link href="/programs" className="text-sm text-accent">All workouts →</Link>
+        </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          {programs.map((p) => (
+            <Link key={p.slug} href={`/programs/${p.slug}`} className="group overflow-hidden rounded-3xl bg-white text-neutral-900 transition hover:-translate-y-1">
+              <h3 className="px-5 pt-5 text-center font-display text-4xl font-bold uppercase leading-none">{p.name}</h3>
+              <div className="grid grid-cols-3 gap-2 p-4">
+                {p.items.slice(0, 6).map((i) => (
+                  <figure key={i.id} className="text-center">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={i.frames[0]} alt={i.name} loading="lazy" className={`aspect-square w-full ${i.line ? "object-contain" : "rounded-lg object-cover grayscale contrast-125"}`} />
+                    <figcaption className="mt-0.5 text-[10px] leading-tight text-neutral-600"><b className="text-neutral-900">{i.reps}</b> {i.name}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <div className="mb-5 flex items-end justify-between">
+          <h2 className="font-display text-3xl font-bold uppercase">Essential lifts</h2>
+          <Link href="/exercises" className="text-sm text-accent">Full library →</Link>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
           {featured.map((e) => <ExerciseCard key={e.id} e={e} />)}
         </div>
-      </section>
-
-      <section className="grid gap-4 md:grid-cols-3">
-        {[
-          ["🎞️", "Animated demos", "Every exercise loops between start and finish positions, with slow tempo for learning and a side-by-side view."],
-          ["🧭", "Guided steps", "Follow instructions one step at a time with auto-advance and optional read-aloud so you can keep your eyes on form."],
-          ["📈", "Build, train, log", "Generate a workout from your equipment and target muscles, run it with set tracking and rest timers, and review your history."],
-        ].map(([i, t, d]) => (
-          <div key={t} className="card p-6">
-            <div className="mb-3 text-3xl">{i}</div>
-            <h3 className="mb-1 font-semibold">{t}</h3>
-            <p className="text-sm text-muted">{d}</p>
-          </div>
-        ))}
       </section>
     </div>
   );

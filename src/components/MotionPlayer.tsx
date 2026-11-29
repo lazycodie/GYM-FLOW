@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
  * Animates the start/end position photos into a looping movement demo.
  * Smooth cross-fade with adjustable tempo, play/pause and frame stepping.
  */
-export default function MotionPlayer({ images, name, compact = false }: { images: string[]; name: string; compact?: boolean }) {
+export default function MotionPlayer({ images, name, compact = false, line = false }: { images: string[]; name: string; compact?: boolean; line?: boolean }) {
   const [frame, setFrame] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [tempo, setTempo] = useState(1.2); // seconds per phase
@@ -22,7 +22,7 @@ export default function MotionPlayer({ images, name, compact = false }: { images
       <div>
         <div className="grid grid-cols-2 gap-2">
           {images.map((src, i) => (
-            <figure key={src} className="relative overflow-hidden rounded-xl bg-white">
+            <figure key={src} className={`relative overflow-hidden rounded-xl bg-white ${line ? "p-3" : ""}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={src} alt={`${name} — ${i === 0 ? "start" : "end"} position`} className="aspect-[3/2] w-full object-contain" />
               <figcaption className="absolute left-2 top-2 rounded bg-black/70 px-2 py-0.5 text-xs">{i === 0 ? "1 · Start" : "2 · Finish"}</figcaption>
@@ -36,7 +36,7 @@ export default function MotionPlayer({ images, name, compact = false }: { images
 
   return (
     <div>
-      <div className={`relative overflow-hidden bg-white ${compact ? "rounded-xl" : "rounded-2xl"}`}>
+      <div className={`relative overflow-hidden bg-white ${line ? "p-3" : ""} ${compact ? "rounded-xl" : "rounded-2xl"}`}>
         {images.map((src, i) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img key={src} src={src} alt={`${name} — ${i === 0 ? "start" : "end"} position`}

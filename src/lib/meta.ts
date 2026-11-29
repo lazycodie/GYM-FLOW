@@ -12,6 +12,11 @@ export interface Exercise {
   instructions: string[];
   category: string;
   images: string[];
+  /** Everkinetic illustration number (line-art start/end poses), if available. */
+  illus?: string;
+  /** True when the move starts in the contracted pose, so the drawings play in reverse order. */
+  illusFlip?: boolean;
+  tips?: string[];
 }
 
 /** Lightweight shape sent to client components for lists and filters. */
@@ -26,12 +31,35 @@ export interface ExerciseSummary {
   primaryMuscles: string[];
   secondaryMuscles: string[];
   images: string[];
+  illus?: string;
+  illusFlip?: boolean;
 }
 
 export const IMAGE_BASE =
   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/";
 
 export const imageUrl = (path: string) => IMAGE_BASE + path;
+
+/** Everkinetic line-art (CC BY-SA 4.0), pinned to a commit so drawings never change under us. */
+export const ILLUS_BASE = "https://cdn.jsdelivr.net/gh/everkinetic/data@446bb9a3d0c3beb6b84f7c9d77dfc8af707a2ab6/dist/svg/";
+/** Everkinetic poses: "relaxation" = target muscle stretched, "tension" = contracted. */
+export const illusUrl = (num: string, pose: "start" | "end") =>
+  `${ILLUS_BASE}${num}-${pose === "start" ? "relaxation" : "tension"}.svg`;
+
+/** Ordered [start, end] frames for an exercise: line-art drawings first, else photos. */
+export function drawingFrames(e: { illus?: string; illusFlip?: boolean }) {
+  if (!e.illus) return [];
+  const f = [illusUrl(e.illus, "start"), illusUrl(e.illus, "end")];
+  return e.illusFlip ? f.reverse() : f;
+}
+
+/** [start, end] frames: line drawings first, else photos. */
+export function frames(e: { illus?: string; illusFlip?: boolean; images: string[] }, prefer: "illus" | "photo" = "illus") {
+  const ill = drawingFrames(e);
+  const photo = e.images.map(imageUrl);
+  if (prefer === "photo" && photo.length) return photo;
+  return ill.length ? ill : photo;
+}
 
 /* ---------- Muscles & groups ---------- */
 

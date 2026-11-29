@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import BodyMap from "@/components/BodyMap";
+import Anatomy from "@/components/Anatomy";
 import ExerciseCard from "@/components/ExerciseCard";
+import ExerciseMedia from "@/components/ExerciseMedia";
 import FavoriteButton from "@/components/FavoriteButton";
-import MotionPlayer from "@/components/MotionPlayer";
 import StepGuide from "@/components/StepGuide";
-import VideoPanel from "@/components/VideoPanel";
 import AddToWorkout from "@/components/AddToWorkout";
+import EquipmentIcon, { EQUIPMENT_LABEL } from "@/components/EquipmentIcon";
+import { PROGRAMS } from "@/lib/programs";
 import {
-  coachingCues, exercises, getExercise, groupForMuscle, imageUrl, muscleSlug, prescription, relatedExercises, summarize,
+  coachingCues, drawingFrames, exercises, frames, getExercise, groupForMuscle, imageUrl, muscleSlug, prescription, relatedExercises, summarize,
 } from "@/lib/exercises";
 
 export function generateStaticParams() {
@@ -18,8 +19,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const e = getExercise((await params).id);
-  return e ? { title: e.name, description: `How to do ${e.name}: step-by-step instructions, animation and video. Targets ${e.primaryMuscles.join(", ")}.` } : {};
+  return e ? { title: e.name, description: `How to do ${e.name}: picture-by-picture steps, animation and video. Targets ${e.primaryMuscles.join(", ")}.` } : {};
 }
+
+const LEVEL_N = { beginner: 1, intermediate: 2, expert: 3 } as const;
 
 export default async function ExercisePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -27,13 +30,12 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
   if (!e) notFound();
   const group = groupForMuscle(e.primaryMuscles[0]);
   const rx = prescription(e);
-  const cues = coachingCues(e);
+  const tips = [...(e.tips ?? []), ...coachingCues(e)];
   const related = relatedExercises(e).map(summarize);
-
-  const facts: [string, string | null][] = [
-    ["Level", e.level], ["Equipment", e.equipment ?? "none"], ["Type", e.category],
-    ["Mechanic", e.mechanic], ["Force", e.force],
-  ];
+  const drawing = drawingFrames(e);
+  const photos = e.images.map(imageUrl);
+  const stepFrames = frames(e);
+  const inPrograms = PROGRAMS.filter((p) => p.items.some((i) => i.id === e.id));
 
   return (
     <article>
@@ -43,77 +45,89 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
         <span className="text-fg">{e.name}</span>
       </nav>
 
-      <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
+      <header className="mb-5 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl font-bold uppercase sm:text-5xl">{e.name}</h1>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {facts.filter(([, v]) => v).map(([k, v]) => <span key={k} className="chip"><span className="mr-1 text-muted/60">{k}:</span><span className="text-fg">{v}</span></span>)}
+          <h1 className="font-display text-4xl font-bold uppercase leading-none sm:text-5xl">{e.name}</h1>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="chip gap-1 py-0.5 pl-0.5 text-fg"><EquipmentIcon name={e.equipment ?? "other"} className="h-5 w-5" />{EQUIPMENT_LABEL[e.equipment ?? "other"]}</span>
+            <span className="chip gap-1 text-fg">
+              {[1, 2, 3].map((n) => <span key={n} className={`h-2 w-3 rounded-sm ${n <= LEVEL_N[e.level] ? "bg-accent" : "bg-line"}`} />)}
+              <span className="ml-1">{e.level}</span>
+            </span>
+            <span className="chip text-fg">{e.category}</span>
+            {e.mechanic && <span className="chip text-fg">{e.mechanic}</span>}
+            {e.force && <span className="chip text-fg">{e.force}</span>}
           </div>
         </div>
         <div className="flex gap-2">
           <FavoriteButton id={e.id} />
-          <AddToWorkout id={e.id} name={e.name} image={imageUrl(e.images[0])} category={e.category} mechanic={e.mechanic} level={e.level} />
+          <AddToWorkout id={e.id} name={e.name} images={e.images} illus={e.illus} illusFlip={e.illusFlip} category={e.category} mechanic={e.mechanic} />
         </div>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
-        <div className="space-y-6">
-          <section className="card p-4">
-            <h2 className="mb-3 font-display text-xl font-bold uppercase">Movement animation</h2>
-            <MotionPlayer images={e.images.map(imageUrl)} name={e.name} />
-          </section>
-          <section className="card p-4">
-            <h2 className="mb-3 font-display text-xl font-bold uppercase">Video tutorial</h2>
-            <VideoPanel id={e.id} name={e.name} />
-          </section>
-        </div>
+      <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+        <section className="card p-4">
+          <ExerciseMedia id={e.id} name={e.name} drawing={drawing} photos={photos} />
+        </section>
 
-        <div className="space-y-6">
+        <aside className="space-y-6">
           <section className="card p-4">
-            <h2 className="mb-3 font-display text-xl font-bold uppercase">Step-by-step</h2>
-            <StepGuide steps={e.instructions} />
-          </section>
-
-          <section className="card p-4">
-            <h2 className="mb-3 font-display text-xl font-bold uppercase">Recommended</h2>
-            <div className="grid grid-cols-3 gap-2 text-center">
-              {[["Sets", rx.sets], ["Reps", rx.reps], ["Rest", rx.rest]].map(([k, v]) => (
-                <div key={k} className="rounded-xl bg-panel-2 p-3"><div className="text-xs text-muted">{k}</div><div className="font-display text-lg font-bold text-accent">{v}</div></div>
-              ))}
-            </div>
-          </section>
-
-          <section className="card p-4">
-            <h2 className="mb-3 font-display text-xl font-bold uppercase">Muscles worked</h2>
-            <div className="grid grid-cols-[auto_1fr] items-center gap-4">
-              <BodyMap primary={e.primaryMuscles} secondary={e.secondaryMuscles} interactive={false} size="sm" />
-              <div className="space-y-3 text-sm">
-                <div>
-                  <div className="mb-1 text-xs uppercase tracking-wider text-muted"><span className="text-hot">■</span> Primary</div>
-                  <div className="flex flex-wrap gap-1.5">{e.primaryMuscles.map((m) => <Link key={m} href={`/muscles/${muscleSlug(m)}`} className="chip border-hot/40 text-fg hover:border-hot">{m}</Link>)}</div>
-                </div>
-                {e.secondaryMuscles.length > 0 && (
-                  <div>
-                    <div className="mb-1 text-xs uppercase tracking-wider text-muted"><span className="text-[#ffb199]">■</span> Secondary</div>
-                    <div className="flex flex-wrap gap-1.5">{e.secondaryMuscles.map((m) => <Link key={m} href={`/muscles/${muscleSlug(m)}`} className="chip hover:text-fg">{m}</Link>)}</div>
-                  </div>
-                )}
+            <h2 className="mb-2 font-display text-xl font-bold uppercase">Muscles worked</h2>
+            <Anatomy primary={e.primaryMuscles} secondary={e.secondaryMuscles} className="mx-auto max-w-sm" />
+            <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
+              <div>
+                <div className="mb-1 text-xs uppercase tracking-wider text-muted"><span className="text-hot">■</span> Primary</div>
+                <div className="flex flex-wrap gap-1.5">{e.primaryMuscles.map((m) => <Link key={m} href={`/muscles/${muscleSlug(m)}`} className="chip border-hot/50 text-fg hover:border-hot">{m}</Link>)}</div>
               </div>
+              {e.secondaryMuscles.length > 0 && (
+                <div>
+                  <div className="mb-1 text-xs uppercase tracking-wider text-muted"><span className="text-[#ffb199]">■</span> Secondary</div>
+                  <div className="flex flex-wrap gap-1.5">{e.secondaryMuscles.map((m) => <Link key={m} href={`/muscles/${muscleSlug(m)}`} className="chip hover:text-fg">{m}</Link>)}</div>
+                </div>
+              )}
             </div>
           </section>
-
-          <section className="card p-4">
-            <h2 className="mb-3 font-display text-xl font-bold uppercase">Coaching cues</h2>
-            <ul className="space-y-2 text-sm">
-              {cues.map((c) => <li key={c} className="flex gap-2"><span className="text-accent">✓</span><span>{c}</span></li>)}
-            </ul>
+          <section className="card grid grid-cols-3 gap-2 p-4 text-center">
+            {[["🔁", "Sets", rx.sets], ["🔢", "Reps", rx.reps], ["⏱", "Rest", rx.rest]].map(([i, k, v]) => (
+              <div key={k} className="rounded-xl bg-panel-2 p-3">
+                <div className="text-xl">{i}</div>
+                <div className="font-display text-lg font-bold leading-tight text-accent">{v}</div>
+                <div className="text-[11px] uppercase tracking-wider text-muted">{k}</div>
+              </div>
+            ))}
           </section>
-        </div>
+        </aside>
       </div>
 
+      <section className="mt-8">
+        <h2 className="mb-1 font-display text-3xl font-bold uppercase">How to do it · <span className="text-accent">step by step</span></h2>
+        <p className="mb-4 text-sm text-muted">Follow the pictures. Each card shows the position for that step.</p>
+        <StepGuide steps={e.instructions} frames={stepFrames} name={e.name} line={!!e.illus} />
+      </section>
+
+      <section className="mt-8 grid gap-6 md:grid-cols-2">
+        <div className="card p-5">
+          <h2 className="mb-3 font-display text-xl font-bold uppercase">💡 Tips</h2>
+          <ul className="space-y-2.5 text-sm">
+            {tips.slice(0, 7).map((c) => <li key={c} className="flex gap-2"><span className="text-accent">✓</span><span>{c}</span></li>)}
+          </ul>
+        </div>
+        <div className="card p-5">
+          <h2 className="mb-3 font-display text-xl font-bold uppercase">📋 Workouts with this exercise</h2>
+          {inPrograms.length ? (
+            <div className="flex flex-wrap gap-2">
+              {inPrograms.map((p) => <Link key={p.slug} href={`/programs/${p.slug}`} className="btn-ghost">{p.emoji} {p.name}</Link>)}
+            </div>
+          ) : (
+            <p className="text-sm text-muted">Not in a ready-made workout yet. Add it to yours with <b className="text-fg">+ Add to workout</b>.</p>
+          )}
+          <Link href={`/generator?muscles=${encodeURIComponent(e.primaryMuscles.join(","))}`} className="btn-primary mt-4">⚡ Build a {e.primaryMuscles[0]} workout</Link>
+        </div>
+      </section>
+
       {related.length > 0 && (
-        <section className="mt-12">
-          <h2 className="mb-4 font-display text-2xl font-bold uppercase">Alternatives &amp; variations</h2>
+        <section className="mt-10">
+          <h2 className="mb-4 font-display text-2xl font-bold uppercase">Recommended alternatives</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {related.map((r) => <ExerciseCard key={r.id} e={r} />)}
           </div>

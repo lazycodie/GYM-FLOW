@@ -56,3 +56,10 @@ body {
 .muscle-region { transition: fill .2s, opacity .2s; cursor: pointer; }
 
 @keyframes flip { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+
+@media print {
+  header, footer, nav, .print\:hidden { display: none !important; }
+  body { background: #fff; }
+  main { padding: 0 !important; max-width: none !important; }
+  .poster { box-shadow: none !important; border-radius: 0 !important; }
+}

@@ -3,10 +3,22 @@ import { useCallback, useEffect, useState } from "react";
 
 const EVT = "gymflow-storage";
 
+/** Older saves stored one `image` per plan item; upgrade them to `frames`. */
+function migrate(v: unknown): unknown {
+  const fix = (it: Record<string, unknown>) =>
+    it && !Array.isArray(it.frames) && typeof it.image === "string"
+      ? { ...it, frames: [it.image, (it.image as string).replace(/0\.jpg$/, "1.jpg")] }
+      : it;
+  if (Array.isArray(v)) return v.map((x) => (x && typeof x === "object" ? fix(x as Record<string, unknown>) : x));
+  if (v && typeof v === "object" && Array.isArray((v as { items?: unknown }).items))
+    return { ...(v as object), items: ((v as { items: Record<string, unknown>[] }).items).map(fix) };
+  return v;
+}
+
 function read<T>(key: string, fallback: T): T {
   try {
     const v = localStorage.getItem(key);
-    return v ? (JSON.parse(v) as T) : fallback;
+    return v ? (migrate(JSON.parse(v)) as T) : fallback;
   } catch {
     return fallback;
   }
@@ -72,7 +84,8 @@ export const useActiveWorkout = () =>
 export interface PlanItem {
   id: string;
   name: string;
-  image: string;
+  /** [start, end] pose images (line-art drawing preferred). */
+  frames: string[];
   sets: number;
   reps: string;
   restSec: number;

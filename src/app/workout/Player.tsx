@@ -101,7 +101,7 @@ export default function Player() {
               <h2 className="text-xl font-semibold">{idx + 1}. {item.name}</h2>
               <Link href={`/exercises/${item.id}`} target="_blank" className="shrink-0 text-sm text-accent">How-to & video ↗</Link>
             </div>
-            <MotionPlayer key={item.id} images={[item.image, item.image.replace(/0\.jpg$/, "1.jpg")]} name={item.name} />
+            <MotionPlayer key={item.id} images={item.frames} name={item.name} line={item.frames[0]?.includes("everkinetic")} />
           </div>
 
           <div className="card p-4">
@@ -144,7 +144,7 @@ export default function Player() {
                 <li key={it.id + i}>
                   <button onClick={() => setIdx(i)} className={`flex w-full items-center gap-3 rounded-xl p-2 text-left ${i === idx ? "bg-panel-2" : "hover:bg-panel-2/60"}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={it.image} alt="" className="h-10 w-12 rounded bg-white object-contain" />
+                    <img src={it.frames[0]} alt="" className="h-12 w-14 rounded bg-white object-contain p-0.5" />
                     <span className="flex-1 text-sm leading-tight">{it.name}</span>
                     <span className={`text-xs ${d >= it.sets ? "text-accent" : "text-muted"}`}>{d}/{it.sets}</span>
                   </button>

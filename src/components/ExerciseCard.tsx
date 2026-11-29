@@ -2,37 +2,44 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { ExerciseSummary } from "@/lib/meta";
-import { IMAGE_BASE } from "@/lib/meta";
+import { frames } from "@/lib/meta";
 import FavoriteButton from "./FavoriteButton";
+import EquipmentIcon, { EQUIPMENT_LABEL } from "./EquipmentIcon";
 
-const LEVEL_COLOR: Record<string, string> = {
-  beginner: "text-emerald-400",
-  intermediate: "text-amber-400",
-  expert: "text-hot",
-};
+const LEVEL_DOTS: Record<string, number> = { beginner: 1, intermediate: 2, expert: 3 };
 
-/** Card that animates start → finish on hover (or tap on touch devices). */
-export default function ExerciseCard({ e }: { e: ExerciseSummary }) {
+/** Darebee-style tile: line-art (or photo) that animates start → finish on hover/focus. */
+export default function ExerciseCard({ e, reps }: { e: ExerciseSummary; reps?: string }) {
   const [hover, setHover] = useState(false);
-  const [a, b] = e.images;
+  const [a, b] = frames(e);
+  const line = !!e.illus;
   return (
     <Link href={`/exercises/${e.id}`} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
+      onFocus={() => setHover(true)} onBlur={() => setHover(false)}
       className="card group overflow-hidden transition hover:-translate-y-0.5 hover:border-accent/60">
-      <div className="relative aspect-[3/2] bg-white">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMAGE_BASE + a} alt={e.name} loading="lazy" className="absolute inset-0 h-full w-full object-contain" />
-        {b && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={IMAGE_BASE + b} alt="" loading="lazy" aria-hidden
-            className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${hover ? "animate-[flip_1.4s_ease-in-out_infinite]" : "opacity-0"}`} />
-        )}
+      <div className={`relative aspect-[4/3] bg-white ${line ? "p-3" : ""}`}>
+        <div className="relative h-full w-full">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={a} alt={e.name} loading="lazy" className="absolute inset-0 h-full w-full object-contain" />
+          {b && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={b} alt="" loading="lazy" aria-hidden
+              className={`absolute inset-0 h-full w-full object-contain ${hover ? "animate-[flip_1.4s_ease-in-out_infinite]" : "opacity-0"}`} />
+          )}
+        </div>
         <div className="absolute right-2 top-2"><FavoriteButton id={e.id} small /></div>
-        <span className="absolute bottom-2 left-2 rounded bg-black/70 px-2 py-0.5 text-[11px] capitalize">{e.equipment}</span>
+        <span className="absolute bottom-2 left-2 flex items-center gap-1 rounded-md bg-black/75 py-0.5 pl-0.5 pr-2 text-[11px] text-white">
+          <EquipmentIcon name={e.equipment} className="h-5 w-5" />{EQUIPMENT_LABEL[e.equipment] ?? e.equipment}
+        </span>
+        {reps && <span className="absolute bottom-2 right-2 rounded-md bg-black px-2 py-0.5 font-display text-sm font-bold text-white">{reps}</span>}
       </div>
       <div className="p-3">
         <h3 className="line-clamp-2 font-semibold leading-snug group-hover:text-accent">{e.name}</h3>
-        <p className="mt-1 text-xs capitalize text-muted">
-          <span className={LEVEL_COLOR[e.level]}>●</span> {e.level} · {e.primaryMuscles.join(", ")}
+        <p className="mt-1 flex items-center gap-2 text-xs capitalize text-muted">
+          <span className="flex gap-0.5" title={e.level}>
+            {[1, 2, 3].map((n) => <span key={n} className={`h-2 w-3 rounded-sm ${n <= LEVEL_DOTS[e.level] ? "bg-accent" : "bg-line"}`} />)}
+          </span>
+          {e.primaryMuscles.join(", ")}
         </p>
       </div>
     </Link>

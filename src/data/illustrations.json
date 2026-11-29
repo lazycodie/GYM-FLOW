@@ -1,0 +1,1224 @@
+{
+ "commit": "446bb9a3d0c3beb6b84f7c9d77dfc8af707a2ab6",
+ "matches": {
+  "Barbell_Bench_Press_-_Medium_Grip": "0042",
+  "Tate_Press": "0020",
+  "Seated_Barbell_Military_Press": "0004",
+  "Front_Cable_Raise": "0008",
+  "Cable_Shrugs": "0009",
+  "Smith_Machine_Upright_Row": "0013",
+  "Upright_Barbell_Row": "0014",
+  "Upright_Cable_Row": "0015",
+  "Side_Lateral_Raise": "0018",
+  "Flat_Bench_Lying_Leg_Raise": "0021",
+  "Dumbbell_Lying_Rear_Lateral_Raise": "0023",
+  "Seated_Cable_Rows": "0025",
+  "Reverse_Grip_Bent-Over_Rows": "0026",
+  "Barbell_Rear_Delt_Row": "0028",
+  "Lying_T-Bar_Row": "0029",
+  "Barbell_Shrug": "0030",
+  "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench": "0032",
+  "Front_Dumbbell_Raise": "0033",
+  "Cable_Internal_Rotation": "0034",
+  "Cable_Seated_Lateral_Raise": "0035",
+  "Dumbbell_Lying_One-Arm_Rear_Lateral_Raise": "0037",
+  "Dumbbell_One-Arm_Shoulder_Press": "0038",
+  "Dumbbell_One-Arm_Upright_Row": "0039",
+  "Barbell_Incline_Bench_Press_-_Medium_Grip": "0043",
+  "Bench_Press_-_With_Bands": "0044",
+  "Bent-Arm_Dumbbell_Pullover": "0046",
+  "Cable_Crossover": "0048",
+  "Close-Grip_Barbell_Bench_Press": "0049",
+  "Decline_Barbell_Bench_Press": "0051",
+  "Decline_Dumbbell_Bench_Press": "0052",
+  "Decline_Dumbbell_Flyes": "0053",
+  "Dips_-_Chest_Version": "0054",
+  "Dumbbell_Bench_Press": "0055",
+  "Dumbbell_Flyes": "0056",
+  "Flat_Bench_Cable_Flyes": "0057",
+  "Front_Raise_And_Pullover": "0058",
+  "Incline_Dumbbell_Bench_With_Palms_Facing_In": "0059",
+  "Incline_Dumbbell_Press": "0061",
+  "Incline_Dumbbell_Flyes": "0062",
+  "Incline_Dumbbell_Flyes_-_With_A_Twist": "0063",
+  "Wide-Grip_Decline_Barbell_Pullover": "0064",
+  "Machine_Bench_Press": "0066",
+  "Neck_Press": "0067",
+  "One_Arm_Dumbbell_Bench_Press": "0068",
+  "Push-Ups_With_Feet_Elevated": "0075",
+  "Push-Ups_With_Feet_On_An_Exercise_Ball": "0076",
+  "Pushups": "0077",
+  "Smith_Machine_Bench_Press": "0078",
+  "Straight-Arm_Dumbbell_Pullover": "0079",
+  "Smith_Machine_Incline_Bench_Press": "0081",
+  "Wide-Grip_Barbell_Bench_Press": "0082",
+  "Wide-Grip_Decline_Barbell_Bench_Press": "0083",
+  "Leverage_Decline_Chest_Press": "0085",
+  "Pullups": "0087",
+  "Straight-Arm_Pulldown": "0092",
+  "Underhand_Cable_Pulldowns": "0095",
+  "V-Bar_Pulldown": "0096",
+  "Barbell_Deadlift": "0099",
+  "Leg_Lift": "0111",
+  "One-Legged_Cable_Kickback": "0112",
+  "Side_Bridge": "0113",
+  "Barbell_Lunge": "0114",
+  "Dumbbell_Lunges": "0115",
+  "Flutter_Kicks": "0116",
+  "Lying_Leg_Curls": "0117",
+  "Romanian_Deadlift": "0118",
+  "Seated_Leg_Curl": "0119",
+  "Standing_Leg_Curl": "0120",
+  "Bodyweight_Walking_Lunge": "0121",
+  "Barbell_Full_Squat": "0122",
+  "Hack_Squat": "0123",
+  "Smith_Machine_Squat": "0124",
+  "Barbell_Hack_Squat": "0125",
+  "Leg_Press": "0127",
+  "Dumbbell_Rear_Lunge": "0129",
+  "Dumbbell_Squat": "0130",
+  "Barbell_Side_Split_Squat": "0131",
+  "One_Leg_Barbell_Squat": "0132",
+  "Barbell_Squat_To_A_Bench": "0133",
+  "Barbell_Step_Ups": "0134",
+  "Cable_Hip_Adduction": "0135",
+  "Dumbbell_Squat_To_A_Bench": "0136",
+  "Dumbbell_Step_Ups": "0137",
+  "Front_Barbell_Squat": "0138",
+  "Front_Barbell_Squat_To_A_Bench": "0139",
+  "Leg_Extensions": "0142",
+  "Narrow_Stance_Leg_Press": "0143",
+  "Lying_Machine_Squat": "0144",
+  "Narrow_Stance_Hack_Squats": "0145",
+  "Narrow_Stance_Squats": "0146",
+  "One-Arm_Side_Deadlift": "0150",
+  "Barbell_Squat": "0151",
+  "Speed_Squats": "0154",
+  "Thigh_Abductor": "0156",
+  "Thigh_Adductor": "0157",
+  "Wide_Stance_Barbell_Squat": "0160",
+  "Bench_Dips": "0162",
+  "Cable_Incline_Pushdown": "0163",
+  "Cable_Incline_Triceps_Extension": "0164",
+  "Cable_Lying_Triceps_Extension": "0165",
+  "Cable_One_Arm_Tricep_Extension": "0166",
+  "Decline_Close-Grip_Bench_To_Skull_Crusher": "0168",
+  "Decline_Dumbbell_Triceps_Extension": "0169",
+  "Decline_EZ_Bar_Triceps_Extension": "0170",
+  "Dip_Machine": "0171",
+  "Dips_-_Triceps_Version": "0172",
+  "Dumbbell_One-Arm_Triceps_Extension": "0173",
+  "Incline_Barbell_Triceps_Extension": "0174",
+  "JM_Press": "0175",
+  "Kneeling_Cable_Triceps_Extension": "0176",
+  "Low_Cable_Triceps_Extension": "0177",
+  "Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head": "0179",
+  "Lying_Close-Grip_Barbell_Triceps_Press_To_Chin": "0180",
+  "Lying_Dumbbell_Tricep_Extension": "0181",
+  "Lying_Triceps_Press": "0183",
+  "One_Arm_Pronated_Dumbbell_Triceps_Extension": "0186",
+  "One_Arm_Supinated_Dumbbell_Triceps_Extension": "0187",
+  "Reverse_Grip_Triceps_Pushdown": "0189",
+  "Reverse_Triceps_Bench_Press": "0190",
+  "Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension": "0191",
+  "Standing_Overhead_Barbell_Triceps_Extension": "0193",
+  "Smith_Machine_Close-Grip_Bench_Press": "0195",
+  "Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension": "0196",
+  "Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension": "0197",
+  "Standing_Dumbbell_Triceps_Extension": "0198",
+  "Standing_Low-Pulley_One-Arm_Triceps_Extension": "0199",
+  "Standing_Towel_Triceps_Extension": "0202",
+  "Triceps_Pushdown": "0205",
+  "Triceps_Pushdown_-_Rope_Attachment": "0206",
+  "Triceps_Pushdown_-_V-Bar_Attachment": "0207",
+  "Weighted_Ball_Side_Bend": "0208",
+  "Machine_Triceps_Extension": "0210",
+  "Barbell_Curl": "0211",
+  "Standing_Biceps_Cable_Curl": "0212",
+  "Alternate_Hammer_Curl": "0213",
+  "Incline_Dumbbell_Curl": "0214",
+  "Barbell_Curls_Lying_Against_An_Incline": "0215",
+  "Cable_Hammer_Curls_-_Rope_Attachment": "0216",
+  "Cable_Preacher_Curl": "0217",
+  "Close-Grip_EZ_Bar_Curl": "0218",
+  "Close-Grip_Standing_Barbell_Curl": "0219",
+  "Concentration_Curls": "0220",
+  "Cross_Body_Hammer_Curl": "0221",
+  "Drag_Curl": "0222",
+  "Dumbbell_Alternate_Bicep_Curl": "0223",
+  "Dumbbell_Bicep_Curl": "0224",
+  "Dumbbell_Prone_Incline_Curl": "0225",
+  "EZ-Bar_Curl": "0226",
+  "Hammer_Curls": "0227",
+  "Flexor_Incline_Dumbbell_Curls": "0228",
+  "High_Cable_Curls": "0229",
+  "Incline_Inner_Biceps_Curl": "0231",
+  "Lying_Cable_Curl": "0232",
+  "Lying_High_Bench_Barbell_Curl": "0234",
+  "Lying_Supine_Dumbbell_Curl": "0235",
+  "Machine_Preacher_Curls": "0236",
+  "One_Arm_Dumbbell_Preacher_Curl": "0237",
+  "Overhead_Cable_Curl": "0238",
+  "Preacher_Curl": "0239",
+  "Preacher_Hammer_Dumbbell_Curl": "0240",
+  "Reverse_Plate_Curls": "0241",
+  "Seated_Close-Grip_Concentration_Barbell_Curl": "0242",
+  "Seated_Dumbbell_Curl": "0243",
+  "Standing_Inner-Biceps_Curl": "0246",
+  "Standing_One-Arm_Cable_Curl": "0247",
+  "Standing_One-Arm_Dumbbell_Curl_Over_Incline_Bench": "0248",
+  "Two-Arm_Dumbbell_Preacher_Curl": "0249",
+  "Wide-Grip_Standing_Barbell_Curl": "0250",
+  "Zottman_Curl": "0251",
+  "Zottman_Preacher_Curl": "0252",
+  "Machine_Bicep_Curl": "0253",
+  "Standing_Dumbbell_Reverse_Curl": "0257",
+  "Ankle_Circles": "0270",
+  "Barbell_Seated_Calf_Raise": "0272",
+  "Calf_Press_On_The_Leg_Press_Machine": "0273",
+  "Donkey_Calf_Raises": "0275",
+  "Dumbbell_Seated_One-Leg_Calf_Raise": "0276",
+  "Knee_Circles": "0277",
+  "Rocking_Standing_Calf_Raise": "0278",
+  "Seated_Calf_Raise": "0279",
+  "Smith_Machine_Reverse_Calf_Raises": "0280",
+  "Standing_Barbell_Calf_Raise": "0281",
+  "Standing_Calf_Raises": "0282",
+  "Air_Bike": "0284",
+  "Barbell_Ab_Rollout": "0285",
+  "Barbell_Ab_Rollout_-_On_Knees": "0286",
+  "Bent-Knee_Hip_Raise": "0287",
+  "Cable_Seated_Crunch": "0288",
+  "Cross-Body_Crunch": "0289",
+  "Crunches": "0291",
+  "Decline_Crunch": "0292",
+  "Decline_Oblique_Crunch": "0293",
+  "Dumbbell_Side_Bend": "0294",
+  "Exercise_Ball_Pull-In": "0296"
+ },
+ "extra": [
+  {
+   "id": "ek-0001-static-neck-flexion-extension",
+   "name": "Static Neck Flexion and Extension",
+   "force": null,
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "body only",
+   "primaryMuscles": [
+    "neck"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "An exercise to either build or warm-up front and back neck muscles.",
+    "Stand or sit with your head in neutral position.",
+    "Place both of your hands on your forehead.",
+    "Press your head against your hands and contract your neck muscles.",
+    "Keep your head from moving forward. Hold for at least 30 seconds.",
+    "Repeat with hands on the back of your head, pressing against them."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0001"
+  },
+  {
+   "id": "ek-0002-static-neck-side-flexion",
+   "name": "Static Neck Side Flexion",
+   "force": null,
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "body only",
+   "primaryMuscles": [
+    "neck"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Stand or sit with your head in neutral position.",
+    "Place your left hand against the left side of your head, above your ear.",
+    "Push your head against your hand, without moving your head.",
+    "Repeat with your right hand, right side of your head."
+   ],
+   "tips": [
+    "Make sure you maintain your chin at a 90 degree angle to your neck"
+   ],
+   "category": "strength",
+   "images": [],
+   "illus": "0002"
+  },
+  {
+   "id": "ek-0019-ball-wall-circles",
+   "name": "Ball Wall Circles",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "exercise ball",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [
+    "biceps",
+    "triceps"
+   ],
+   "instructions": [
+    "Stand upright with your feet shoulder width apart.",
+    "Place a Swiss ball at chest height against a wall and with your left hand, roll the ball in small circles against the wall.",
+    "Keep your arm fully extended with a slight bend in the elbow.",
+    "Reverse the direction of the circles.",
+    "Switch arms."
+   ],
+   "tips": [
+    "Maintain a good upright posture throughout this exercise.",
+    "Ensure the swiss ball is inflated enough to allow for smooth rhythmical circles."
+   ],
+   "category": "strength",
+   "images": [],
+   "illus": "0019"
+  },
+  {
+   "id": "ek-0020-back-flys-exercise-band",
+   "name": "Back Fly's with Exercise Band",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "bands",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [
+    "triceps",
+    "middle back"
+   ],
+   "instructions": [
+    "Place an exercise band around a post or machine at mid chest height.",
+    "Stand with your feet shoulder width apart, abs drawn in and knees slightly bent.",
+    "Stand back from the post so there is tension in the band, grasping the band with your arms extended in front of you and a slight bend in your elbows; this is your starting position.",
+    "Bring your arms back in a controlled motion till they are parallel at your sides and in line with your shoulders.",
+    "Slowly return your arms to the starting position in front of your chest.",
+    "Repeat."
+   ],
+   "tips": [
+    "Maintain a good upright posture at all times during this exercise ensuring you do not arch your back."
+   ],
+   "category": "strength",
+   "images": [],
+   "illus": "0020"
+  },
+  {
+   "id": "ek-0022-smith-machine-rear-deltoid-row",
+   "name": "Smith Machine Rear Deltoid Row",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "machine",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [
+    "middle back",
+    "biceps"
+   ],
+   "instructions": [
+    "This is an exercise for rear deltoid,shoulder, biceps and back strengthening.",
+    "Set the bar to the lowest setting.",
+    "Place your feet shoulder width apart with a slight bend in the knees.",
+    "Bend at the waist while keeping your back straight and chest parallel to the floor.",
+    "Grasp the bar slightly wider than your shoulders with an overhand grasp and your arms straight with a slight bend in the elbows.",
+    "Raise the bar with a controlled motion to the lower part of your chest by bending and elevating your elbows.",
+    "Hold for a moment and then lower to the starting position.",
+    "Repeat."
+   ],
+   "tips": [
+    "Ensure you back is straight and that you maintain a good posture throughout this exercise."
+   ],
+   "category": "strength",
+   "images": [],
+   "illus": "0022"
+  },
+  {
+   "id": "ek-0024-rear-deltoid-row-dumbbell",
+   "name": "Rear Deltoid Row Dumbbell",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "dumbbell",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [
+    "biceps",
+    "traps"
+   ],
+   "instructions": [
+    "Place your right foot on the floor, rest your left knee and hand on a flat bench.",
+    "Lean forward so your body\u2019s weight is supported by your left arm and knee.",
+    "Keeping your back flat, reach down and pick up the dumbbell with your right hand.",
+    "Raise your right arm as close to your chest as possible; while bending and bringing your elbow back as far as you can.",
+    "Pause at the top for a moment and then lower the dumbbell in a controlled manner to the starting position.",
+    "Switch arms by doing the opposite positioning.",
+    "Repeat."
+   ],
+   "tips": [
+    "maintain a good posture at all times throughout the exercise."
+   ],
+   "category": "strength",
+   "images": [],
+   "illus": "0024"
+  },
+  {
+   "id": "ek-0027-stationary-abdominal-draw-in",
+   "name": "Stationary Abdominal Draw In",
+   "force": null,
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "body only",
+   "primaryMuscles": [
+    "abdominals"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Get down on a mat on your hands and knees, forming a four point rectangle or square shape.",
+    "Keep your back straight and your hips and pelvis in a neutral position.",
+    "Draw your abs in, crunching your abs while keeping your back still.",
+    "Hold for a moment and then release returning to the starting position.",
+    "Repeat."
+   ],
+   "tips": [
+    "For this exercise to be maximally effective your back should not move at all through out the contraction and relaxation."
+   ],
+   "category": "strength",
+   "images": [],
+   "illus": "0027"
+  },
+  {
+   "id": "ek-0050-crossover-bands",
+   "name": "Crossover with Bands",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "bands",
+   "primaryMuscles": [
+    "chest"
+   ],
+   "secondaryMuscles": [
+    "shoulders",
+    "biceps"
+   ],
+   "instructions": [
+    "This is an exercise for chest, biceps and shoulder strengthening.",
+    "Secure an exercise to a post (or secure pole) and hold it in each hand.",
+    "Step forward so the band has some tension, facing away from the post.",
+    "Your arms at mid chest height and out to the side, palms facing forward this is your starting position.",
+    "Bring your hands together in front of you.",
+    "Hold this for a moment and then in a controlled motion return to starting position."
+   ],
+   "tips": [
+    "Keep your arms straight with a slight bend in your elbows throughout this exercise."
+   ],
+   "category": "strength",
+   "images": [],
+   "illus": "0050"
+  },
+  {
+   "id": "ek-0069-bosu-ball-push-up",
+   "name": "Bosu Ball Push Up",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "exercise ball",
+   "primaryMuscles": [
+    "chest"
+   ],
+   "secondaryMuscles": [
+    "shoulders",
+    "abdominals",
+    "triceps"
+   ],
+   "instructions": [
+    "Place the Bosu ball flat side down on the floor.",
+    "Kneel on the floor with your arms fully extended on the ball, and body straight.",
+    "Keeping your abs drawn in and your body straight, by bending your elbows lower your chest to the ball.",
+    "Pause for a moment and then return to starting position.",
+    "Repeat."
+   ],
+   "tips": [
+    "Ensure your elbows remain close to your body while lowering your chest to the ball.",
+    "Beginners may want to start on your knees with your feet off the ground so you are rocking into the Push Up."
+   ],
+   "category": "strength",
+   "images": [],
+   "illus": "0069"
+  },
+  {
+   "id": "ek-0072-one-armed-biased-push-up",
+   "name": "One Armed Biased Push Up",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "exercise ball",
+   "primaryMuscles": [
+    "chest"
+   ],
+   "secondaryMuscles": [
+    "triceps",
+    "biceps",
+    "shoulders",
+    "abdominals"
+   ],
+   "instructions": [
+    "Arrange the ball so that as you begin the exercise, one hand on the Bosu ball and the other on the floor.",
+    "Place the ball flat side down on the floor.",
+    "Kneel on the floor with your arms fully extended on the dome, and body straight.",
+    "Keeping your abs drawn in and your body straight, lower your chest to the ball.",
+    "Pause for a moment and then return to starting position.",
+    "Repeat."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0072"
+  },
+  {
+   "id": "ek-0086-body-row",
+   "name": "Body Row",
+   "force": null,
+   "level": "beginner",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primaryMuscles": [
+    "chest"
+   ],
+   "secondaryMuscles": [
+    "abdominals",
+    "neck",
+    "middle back"
+   ],
+   "instructions": [
+    "Lie under a bar so that the bar is at mid chest level and your feet are firmly on the floor.",
+    "Draw your abs in and keep your back flat.",
+    "Using your arms, lift and row your body towards the bar.",
+    "Pause for a moment and with slow controlled movements lower your self back to starting position.",
+    "Repeat."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0086"
+  },
+  {
+   "id": "ek-0090-narrow-parallel-grip-chin-ups",
+   "name": "Narrow Parallel Grip Chin-ups",
+   "force": null,
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "body only",
+   "primaryMuscles": [
+    "shoulders",
+    "lats"
+   ],
+   "secondaryMuscles": [
+    "middle back",
+    "abdominals"
+   ],
+   "instructions": [
+    "Grasp the bar with an supinated (overhand) grip so that your palms are facing.",
+    "Let your body hang from the bar with your arms straight.",
+    "Slowly pull yourself up so that your chin is higher than the bar.",
+    "With a controlled movement lower yourself to the starting position.",
+    "Repeat"
+   ],
+   "tips": [
+    "Ensure that your body remains in one line throughout this exercise."
+   ],
+   "category": "strength",
+   "images": [],
+   "illus": "0090"
+  },
+  {
+   "id": "ek-0093-underhand-pull-downs",
+   "name": "Underhand Pull downs",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primaryMuscles": [
+    "lats"
+   ],
+   "secondaryMuscles": [
+    "biceps"
+   ],
+   "instructions": [
+    "Sitting upright with your abs drawn in grasp a Pull Down bar with and underhand grip shoulder width apart.",
+    "Pull the bar down till the bar reaches your upper chest, keeping your elbows close to your body.",
+    "Slowly return the bar to the starting position.",
+    "Repeat."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0093"
+  },
+  {
+   "id": "ek-0098-pullover-stability-ball-weight",
+   "name": "Pullover On Stability Ball With Weight",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "dumbbell",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [
+    "middle back",
+    "neck"
+   ],
+   "instructions": [
+    "Grasp a Barbell or Dumbbell and sit on a Ball with your feet firmly placed on the floor.",
+    "Lower your body so your upper abs are the only part of your body supported on the Ball.",
+    "Bring the Barbell or Dumbbell to your chest with your arms extend.",
+    "In an arcing motion raise the Barbell or Dumbbell over and behind your head towards the floor.",
+    "Return to starting position.",
+    "Repeat."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0098"
+  },
+  {
+   "id": "ek-0102-smith-machine-good-mornings",
+   "name": "Smith Machine Good Mornings",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "machine",
+   "primaryMuscles": [
+    "lower back"
+   ],
+   "secondaryMuscles": [
+    "hamstrings"
+   ],
+   "instructions": [
+    "Place a barbell across your shoulders.",
+    "Keeping your head up and your back completely straight, bend at the waist until your back is parallel with the floor.",
+    "Return to starting position.",
+    "Repeat."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0102"
+  },
+  {
+   "id": "ek-0103-hyperextensions",
+   "name": "Hyperextensions",
+   "force": null,
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "body only",
+   "primaryMuscles": [
+    "lower back"
+   ],
+   "secondaryMuscles": [
+    "hamstrings",
+    "abdominals"
+   ],
+   "instructions": [
+    "Adjust the hyperextension bench so that your ankles are tucked under the footpads and your thighs are flat across the top pad.",
+    "With your arms folded across your chest and your back straight, slowly bend at the waist towards the floor, keeping your back flat.",
+    "Slowly return to the starting position.",
+    "Repeat."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0103"
+  },
+  {
+   "id": "ek-0104-back-extension-stability-ball",
+   "name": "Back Extension on Stability Ball",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "exercise ball",
+   "primaryMuscles": [
+    "lower back"
+   ],
+   "secondaryMuscles": [
+    "abdominals",
+    "hamstrings"
+   ],
+   "instructions": [
+    "Lie prone (on your stomach) on a Stability Ball with your toes firmly planted on the floor for balance.",
+    "With your hands across your chest or at your ears, raise your chest off the ball so you are hyperextending your spine.",
+    "Slowly return your chest to the ball.",
+    "Repeat."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0104"
+  },
+  {
+   "id": "ek-0105-supermans",
+   "name": "Supermans",
+   "force": null,
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "body only",
+   "primaryMuscles": [
+    "lower back"
+   ],
+   "secondaryMuscles": [
+    "abdominals"
+   ],
+   "instructions": [
+    "Lie flat on your stomach with your arms stretched out in front of you.",
+    "Raise your arms and legs off the floor and hold this position for 2 seconds.",
+    "Return to the starting position on the floor.",
+    "Repeat."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0105"
+  },
+  {
+   "id": "ek-0109-bridging",
+   "name": "Bridging",
+   "force": null,
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "body only",
+   "primaryMuscles": [
+    "glutes"
+   ],
+   "secondaryMuscles": [
+    "abdominals"
+   ],
+   "instructions": [
+    "Lie on your back with your knees bent and your feet flat on the floor.",
+    "Lift up hips and bum off the floor as you draw your abs in and keep your gluts tight."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0109"
+  },
+  {
+   "id": "ek-0161-zecher-squats",
+   "name": "Zecher Squats",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "barbell",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "instructions": [
+    "This variation of squat is similar to a Front Squat, it works to build the upper muscles of the quadriceps (thighs).",
+    "Lift a barbell off of a weight rack and place across your chest. Hold the barbell with your arms crossed.",
+    "Place your feet slightly wider than shoulder width apart with your knees and toes pointed slightly outward.",
+    "Drawing your abs in, descend slowly by bending at the knees and hips as if you are sitting down (squatting).",
+    "Lower yourself as far as you can control without letting your body shift towards your toes (this will cause you to loose balance).",
+    "Pause in the downward position and slowly return upright to the starting position.",
+    "Note:\u00a0Practice the squat without any weight to allow yourself to become comfortable with the movements."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0161"
+  },
+  {
+   "id": "ek-0182-lying-triceps-extension-across-face-with-dumbbell",
+   "name": "Lying Triceps Extension Across Face with Dumbbell",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "dumbbell",
+   "primaryMuscles": [
+    "triceps"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "This is an advanced exercise and should be avoided by beginners.",
+    "Lay on a flat bench with your head at one end and your feet planted firmly on the floor.",
+    "Grasp a dumbbell in each hand with palms facing up.",
+    "Raise dumbbells over your body. Your arms will be pointed towards the ceiling.",
+    "While keeping your upper arms and elbows still, lower the dumbbell slowly over your face bending only your elbow.",
+    "Slowly raise the dumbbell back to the starting position and repeat with your other arm.",
+    "Note: Do not perform this exercise if your arms are fatigued, as you are lifting the weight over your face."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0182"
+  },
+  {
+   "id": "ek-0185-old-school-reverse-extensions",
+   "name": "Old School Reverse Extensions",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "barbell",
+   "primaryMuscles": [
+    "triceps"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lie down on a bench, on your back, with your head at one end.",
+    "Grasp a barbell with an underhand grip.",
+    "Move your arms beyond your head,\u00a0keeping them in a straight line.",
+    "Bending only your elbows, slowly lower and raise the barbell."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0185"
+  },
+  {
+   "id": "ek-0188-close-triceps-pushup",
+   "name": "Close Triceps Pushup",
+   "force": null,
+   "level": "beginner",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primaryMuscles": [
+    "triceps"
+   ],
+   "secondaryMuscles": [
+    "chest"
+   ],
+   "instructions": [
+    "This version of the Pushup isolates the tricep (back of the arm) muscles.",
+    "Kneel down on the floor or a mat, placing your hand thumbs together and raise your up on your toes.",
+    "Draw your abs in and keep your back and neck in a straight line.",
+    "Slowly lower your body towards the floor, by bending your arms, until you are nearly touching the floor.",
+    "In a controlled manner raise your body back up to the starting position."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0188"
+  },
+  {
+   "id": "ek-0209-incline-triceps-extensions-with-dumbbell",
+   "name": "Incline Triceps Extensions with Dumbbell",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "dumbbell",
+   "primaryMuscles": [
+    "triceps"
+   ],
+   "secondaryMuscles": [
+    "shoulders"
+   ],
+   "instructions": [
+    "Grasp a dumbbell in each hand and lie against an incline bench, face up with your feet firmly planted on the floor.",
+    "Extend your arms over your shoulders with your palms facing each other.",
+    "Slowly lower the dumbbells behind your head by bending your elbows.",
+    "With a controlled motion raise your arms back up to the starting position."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0209"
+  },
+  {
+   "id": "ek-0233-lying-close-grip-biceps-curls-with-cable",
+   "name": "Lying Close Grip Biceps Curls with Cable",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primaryMuscles": [
+    "biceps"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Place a flat bench under a cable weight stack and attach a flat bar to the pulley.",
+    "Lie down with your head towards the stack and your feet firmly on the floor.",
+    "Grasp the bar with your\u00a0palms down, about 8 inches apart, and extend your arms straight up.",
+    "Curl the bar down in an arc touching your chin.",
+    "Slowly return to the starting position."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0233"
+  },
+  {
+   "id": "ek-0254-one-arm-biceps-curl-with-olympic-bar-or-barbell",
+   "name": "One Arm Bicep Curl with Olympic Bar or Barbell",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "barbell",
+   "primaryMuscles": [
+    "biceps"
+   ],
+   "secondaryMuscles": [
+    "forearms"
+   ],
+   "instructions": [
+    "Stand with your feet shoulder width apart and your knees slightly bent.",
+    "Grasp an Olympic bar (empty weight bar) in the middle with one hand so that the bar is equally balanced.",
+    "Keep your free hand at your side for support.",
+    "Curl the bar up so your forearm touches your bicep.",
+    "Slowly lower the bar and change arms.",
+    "Note: If an Olympic bar is too heavy use a lighter weight barbell."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0254"
+  },
+  {
+   "id": "ek-0258-one-arm-bicep-concentration-on-stability-ball-with-dumbbell",
+   "name": "One Arm Bicep Concentration on Stability Ball with Dumbbell",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "dumbbell",
+   "primaryMuscles": [
+    "biceps"
+   ],
+   "secondaryMuscles": [
+    "forearms"
+   ],
+   "instructions": [
+    "Grasp a dumbbell in one hand and sit on a Stability Ball with your feet wide apart.",
+    "Bend forward leaning at the waist.",
+    "With the dumbbell in your hand, place your elbow against your knee.",
+    "Lower your arm so it is flat against your calves.",
+    "Curl your arm up to your chest keeping your elbow steady.",
+    "Return to starting position and change hands."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0258"
+  },
+  {
+   "id": "ek-0259-biceps-curl-with-deadlift-with-barbell",
+   "name": "Bicep Curl with Deadlift with Barbell",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "barbell",
+   "primaryMuscles": [
+    "biceps"
+   ],
+   "secondaryMuscles": [
+    "calves",
+    "lower back",
+    "hamstrings"
+   ],
+   "instructions": [
+    "This is an advanced exercise. This exercise combines a bicep curl with a deadlift.",
+    "Grasp an EZ Curl or barbell with palms facing up.",
+    "Standing with your feet shoulder width apart and your knees slightly bent, draw your abs in.",
+    "Extend your arms so the bar rests in front of your thighs.",
+    "Bending at the waist, bring the bar down to just above the floor.",
+    "As you return to a standing position, bring the bar up and curl your arms bringing your forearms to your biceps.",
+    "Return the starting position and repeat.",
+    "Note: Performing this exercise in front of a mirror may help you spot and correct your form."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0259"
+  },
+  {
+   "id": "ek-0260-biceps-curl-with-overhead-extension-using-dumbbells-on-stability-ball",
+   "name": "Biceps Curl with Overhead Extension using Dumbbells on Stability Ball",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "dumbbell",
+   "primaryMuscles": [
+    "triceps",
+    "biceps"
+   ],
+   "secondaryMuscles": [
+    "forearms",
+    "shoulders"
+   ],
+   "instructions": [
+    "This is an advanced exercise. This exercise requires you to be able to balance kneeling on a stability ball before you can correctly perform this exercise.",
+    "Grasp a dumbbell in each hand with palms facing up.",
+    "Kneel on a Stability Ball, drawing your abs in and keeping your back straight.",
+    "Raise one arm up over your shoulder and keep your other arm curled.",
+    "Bend your raised arm back as if performing a triceps extension while lowering your other arm and curling it back.",
+    "Return to starting position and repeat arms.",
+    "Note: Work with a Personal Trainer or Instructor to learn how to safely perform this exercise."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0260"
+  },
+  {
+   "id": "ek-0261-quick-alternating-biceps-curls-with-band",
+   "name": "Quick Alternating Biceps Curls with Band",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "bands",
+   "primaryMuscles": [
+    "biceps"
+   ],
+   "secondaryMuscles": [
+    "triceps"
+   ],
+   "instructions": [
+    "Place a bungy under your feet and hold the handles palms forward in your hands.",
+    "Stand with your feet shoulder width apart, knees slightly bent and your abs drawn in.",
+    "Curl your arms up and down in an alternating motion, keeping your body straight.",
+    "As you become comfortable with the motion, increase your speed.",
+    "Note: Contract your biceps as you curl your arms up."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0261"
+  },
+  {
+   "id": "ek-0262-biceps-curl-lunge-with-bowling-motion",
+   "name": "Bicep Curl Lunge with Bowling Motion",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "medicine ball",
+   "primaryMuscles": [
+    "biceps"
+   ],
+   "secondaryMuscles": [
+    "calves",
+    "triceps",
+    "hamstrings",
+    "glutes",
+    "quadriceps"
+   ],
+   "instructions": [
+    "Hold a Medicine Ball in one hand with your palms facing up at shoulder height.",
+    "Bring one foot back and into a lunge, keeping your front foot stationary and not letting your back knee touch the ground.",
+    "While lunging, bring the ball down and back as if you were bowling.",
+    "Bring your arm back up to the starting position, switch legs and repeat.",
+    "Note: Use slow and steady movements with this exercies."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0262"
+  },
+  {
+   "id": "ek-0264-lateral-lunge-with-biceps-curl-with-dumbbell",
+   "name": "Lateral Lunge with Bicep Curl with Dumbbell",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "dumbbell",
+   "primaryMuscles": [
+    "quadriceps",
+    "biceps"
+   ],
+   "secondaryMuscles": [
+    "forearms",
+    "hamstrings",
+    "glutes",
+    "calves",
+    "abductors"
+   ],
+   "instructions": [
+    "Grasp a dumbbell in each hand with your palms facing up.",
+    "Stand with your feet together, your back straight and your abs drawn in.",
+    "Allow your arms to extend down fully in front of your thighs.",
+    "While keeping your body straight, take a step sideways and then bend your waist and your knee into a lunge.",
+    "As you go into the lunge, curl your arms up towards your shoulders contracting your biceps.",
+    "Return to starting position and switch legs.",
+    "Note: Have a Personal Trainer or Instructor show you how to properly perform this exercise."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0264"
+  },
+  {
+   "id": "ek-0265-forward-lunge-with-biceps-curl-using-dumbbell",
+   "name": "Forward Lunge with Bicep Curl using Dumbbell",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "dumbbell",
+   "primaryMuscles": [
+    "biceps"
+   ],
+   "secondaryMuscles": [
+    "calves",
+    "abductors",
+    "forearms",
+    "hamstrings",
+    "glutes"
+   ],
+   "instructions": [
+    "Grasp a dumbbell in each hand with your palms facing up.",
+    "Stand with your feet together, your back straight and your abs drawn in.",
+    "Allow your arms to extend down fully to the sides of your body.",
+    "While keeping your body straight, take a step forward then bend your waist and your knee into a lunge.",
+    "Be careful not to let your back knee drop to the floor.",
+    "As you go into the lunge, curl your arms up towards your shoulders, contracting your biceps.",
+    "Return to starting position and switch legs.",
+    "Note: Have a Personal Trainer or Instructor show you how to properly perform this exercise."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0265"
+  },
+  {
+   "id": "ek-0266-step-up-single-leg-balance-with-biceps-curl-using-dumbbells",
+   "name": "Step Up Single Leg Balance with Bicep Curl using Dumbbells",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "dumbbell",
+   "primaryMuscles": [
+    "biceps"
+   ],
+   "secondaryMuscles": [
+    "abdominals",
+    "quadriceps",
+    "forearms",
+    "hamstrings",
+    "glutes",
+    "calves"
+   ],
+   "instructions": [
+    "This is an advanced exercise. This exercise combines a step up with a bicep curl.",
+    "Place a box or bench in front of you.",
+    "Place a dumbbell in each hand with palms facing up.",
+    "Keep your back straight, your shoulders back and your abs drawn in.",
+    "With one leg, step up on to the box and raise your other leg up (as if taking another step).",
+    "At the top of the step, curl your arms up by bringing your biceps towards your shoulders.",
+    "Return to the starting position and switch legs."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0266"
+  },
+  {
+   "id": "ek-0267-medicine-ball-biceps-curl-on-stability-ball",
+   "name": "Medicine Ball Biceps Curl on Stability Ball",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "medicine ball",
+   "primaryMuscles": [
+    "biceps"
+   ],
+   "secondaryMuscles": [
+    "abdominals",
+    "forearms"
+   ],
+   "instructions": [
+    "Sit on a Stability Ball with your feet firmly on the floor in front of you.",
+    "Sit with your back straight, your shoulders back and your abs drawn in.",
+    "Hold a Medicine Ball in one hand and curl it up bringing your forearm up to your bicep.",
+    "Return to starting position and switch arms.",
+    "Note: Grasp the Medicine Ball with your fingers spread wide to balance the ball."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0267"
+  },
+  {
+   "id": "ek-0268-stork-stance-biceps-curl-with-dumbbells",
+   "name": "Stork Stance Bicep Curl with Dumbbells",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "dumbbell",
+   "primaryMuscles": [
+    "biceps"
+   ],
+   "secondaryMuscles": [
+    "quadriceps",
+    "hamstrings",
+    "glutes",
+    "calves",
+    "triceps"
+   ],
+   "instructions": [
+    "Grasp a pair of dumbbells in each hand, palms facing up.",
+    "Standing on one foot, extend your other foot back (see illustration) and extend your arms down so they are handing in front of your leg.",
+    "While on one foot, curl your arms up contracting your biceps.",
+    "Return to the starting position and switch legs.",
+    "Note: Have a Personal Trainer or Instructor show you how to properly perform this exercise."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0268"
+  },
+  {
+   "id": "ek-0269-biceps-curl-v-sit-on-dome-with-dumbbells",
+   "name": "Biceps Curl V Sit on Dome with Dumbbells",
+   "force": null,
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "dumbbell",
+   "primaryMuscles": [
+    "biceps"
+   ],
+   "secondaryMuscles": [
+    "abdominals"
+   ],
+   "instructions": [
+    "This exercise uses a Dome (or Bosu) as a seat forcing you to engage and contract your abs throughout the exercise. The name comes from having our body in the shape of a \u201cV\u201d.",
+    "Grasp a dumbbell in each hand and sit on a dome.",
+    "Keep your legs together and your knees bent.",
+    "Draw in and hold your abs and keep your back straight.",
+    "With you arms extended to your sides, curl and contract your biceps, bringing your forearms towards your shoulders.",
+    "Slowly return to the starting position.",
+    "Note: Try to keep your balance steady and not move your legs throughout this exercise."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0269"
+  },
+  {
+   "id": "ek-0295-stability-ball-abdominal-crunch",
+   "name": "Stability Ball Abdominal Crunch",
+   "force": null,
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "body only",
+   "primaryMuscles": [
+    "abdominals"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "This crunch uses a Stability Ball. The ball allows you a better range of movement because it adapts better to your spine.",
+    "Sit on top of an exercise or stability ball with your feet placed firmly on the floor for support.",
+    "Position yourself so that your lower back is centered on the middle of the ball.",
+    "Lie back and bring your hands across your chest, or on either side of your head (over your ears).",
+    "Raise your head, chest and shoulders up crunching your abs as you sit upright.",
+    "Pause for a moment and then lower yourself to the starting position.",
+    "Note: For best results, use a full range of motion in this exercise."
+   ],
+   "tips": [],
+   "category": "strength",
+   "images": [],
+   "illus": "0295"
+  }
+ ]
+}

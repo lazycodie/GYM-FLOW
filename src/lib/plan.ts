@@ -1,5 +1,5 @@
 import type { ExerciseSummary } from "./meta";
-import { IMAGE_BASE } from "./meta";
+import { frames } from "./meta";
 import { CURATED_VIDEOS } from "@/data/videos";
 import type { PlanItem } from "./storage";
 
@@ -12,11 +12,11 @@ export const GOALS: Record<Goal, { label: string; sets: number; reps: string; re
   mobility: { label: "Mobility", sets: 2, reps: "30 s hold", rest: 15, desc: "Stretching & flexibility" },
 };
 
-export function toPlanItem(e: Pick<ExerciseSummary, "id" | "name" | "images" | "category" | "mechanic">, goal: Goal = "muscle"): PlanItem {
+export function toPlanItem(e: Pick<ExerciseSummary, "id" | "name" | "images" | "illus" | "illusFlip" | "category" | "mechanic">, goal: Goal = "muscle"): PlanItem {
   const g = GOALS[e.category === "stretching" ? "mobility" : goal];
   const isolation = e.mechanic !== "compound" && goal === "strength";
   return {
-    id: e.id, name: e.name, image: IMAGE_BASE + e.images[0],
+    id: e.id, name: e.name, frames: frames(e),
     sets: isolation ? 3 : g.sets, reps: isolation ? "8–10" : g.reps, restSec: isolation ? 90 : g.rest,
   };
 }
@@ -35,7 +35,7 @@ export function candidates(all: ExerciseSummary[], muscle: string, equipment: st
 function weightedPick(list: ExerciseSummary[], exclude: Set<string>) {
   const pool = list.filter((e) => !exclude.has(e.id));
   if (!pool.length) return undefined;
-  const w = pool.map((e) => 1 + (CURATED_VIDEOS[e.id] ? 6 : 0) + (e.mechanic === "compound" ? 2 : 0) + (e.level === "beginner" ? 1 : 0) + (e.category === "strength" ? 3 : 0) + (["other", "medicine ball", "exercise ball", "foam roll"].includes(e.equipment) ? -1 : 0));
+  const w = pool.map((e) => 1 + (CURATED_VIDEOS[e.id] ? 6 : 0) + (e.illus ? 5 : 0) + (e.mechanic === "compound" ? 2 : 0) + (e.level === "beginner" ? 1 : 0) + (e.category === "strength" ? 3 : 0) + (["other", "medicine ball", "exercise ball", "foam roll"].includes(e.equipment) ? -1 : 0));
   let r = Math.random() * w.reduce((a, b) => a + b, 0);
   for (let i = 0; i < pool.length; i++) if ((r -= w[i]) <= 0) return pool[i];
   return pool[pool.length - 1];

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import BodyMap from "@/components/BodyMap";
+import Anatomy from "@/components/Anatomy";
 import ExerciseBrowser from "@/components/ExerciseBrowser";
 import {
   ALL_MUSCLES, MUSCLE_GROUPS, exercisesForGroup, exercisesForMuscle, groupForMuscle, muscleSlug, slugToMuscle, summarize, titleCase,
@@ -48,7 +48,7 @@ export default async function MusclePage({ params }: { params: Promise<{ slug: s
           </div>
           <Link href={`/generator?muscles=${encodeURIComponent(focus.join(","))}`} className="btn-primary mt-5">⚡ Generate a {r.title.toLowerCase()} workout</Link>
         </div>
-        <div className="card hidden p-3 md:block"><BodyMap primary={focus} size="sm" /></div>
+        <div className="card hidden h-56 w-72 p-3 md:block"><Anatomy primary={focus} /></div>
       </div>
       <ExerciseBrowser items={r.list.map(summarize)} muscles={r.muscles} initialMuscle={r.initial} />
     </div>
