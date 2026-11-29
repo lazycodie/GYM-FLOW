@@ -1,103 +1,89 @@
-import Image from "next/image";
+import Link from "next/link";
+import BodyMap from "@/components/BodyMap";
+import ExerciseCard from "@/components/ExerciseCard";
+import { CURATED_VIDEOS } from "@/data/videos";
+import {
+  ALL_MUSCLES, MUSCLE_GROUPS, exercises, exercisesForGroup, getExercise, imageUrl, summarize,
+} from "@/lib/exercises";
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const counts = Object.fromEntries(ALL_MUSCLES.map((m) => [m, exercises.filter((e) => e.primaryMuscles.includes(m)).length]));
+  const featured = Object.keys(CURATED_VIDEOS).map(getExercise).filter(Boolean).slice(0, 10).map((e) => summarize(e!));
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  return (
+    <div className="space-y-14">
+      <section className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr]">
+        <div>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-accent">{exercises.length}+ exercises · free forever</p>
+          <h1 className="font-display text-5xl font-bold uppercase leading-[0.95] sm:text-6xl">
+            Train every muscle.<br /><span className="text-accent">Perfect every rep.</span>
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-muted">
+            Tap a muscle on the body map to see every exercise that targets it — with animated demos, step-by-step
+            guided instructions, video tutorials, and a builder that turns them into a workout you can log.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/generator" className="btn-primary px-6 py-3 text-base">⚡ Build my workout</Link>
+            <Link href="/exercises" className="btn-ghost px-6 py-3 text-base">Browse library</Link>
+          </div>
+          <dl className="mt-8 grid max-w-md grid-cols-3 gap-3 text-center">
+            {[["17", "muscles"], ["12", "equipment types"], ["3", "skill levels"]].map(([n, l]) => (
+              <div key={l} className="card p-3"><dt className="font-display text-2xl font-bold text-accent">{n}</dt><dd className="text-xs text-muted">{l}</dd></div>
+            ))}
+          </dl>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        <div className="card p-4 sm:p-6">
+          <BodyMap counts={counts} />
+          <p className="mt-2 text-center text-xs text-muted">Hover to preview · click a muscle to open it</p>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="mb-5 font-display text-3xl font-bold uppercase">Workouts by muscle group</h2>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+          {MUSCLE_GROUPS.map((g) => {
+            const list = exercisesForGroup(g);
+            const cover = list.find((e) => CURATED_VIDEOS[e.id]) ?? list[0];
+            return (
+              <Link key={g.slug} href={`/muscles/${g.slug}`} className="card group relative overflow-hidden">
+                <div className="aspect-[3/2] bg-white">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={imageUrl(cover.images[1] ?? cover.images[0])} alt="" className="h-full w-full object-contain transition duration-500 group-hover:scale-105" />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-4">
+                  <h3 className="font-display text-2xl font-bold uppercase group-hover:text-accent">{g.name}</h3>
+                  <p className="text-xs text-white/70">{list.length} exercises · {g.blurb}</p>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <section>
+        <div className="mb-5 flex items-end justify-between">
+          <h2 className="font-display text-3xl font-bold uppercase">Essential lifts with video</h2>
+          <Link href="/exercises" className="text-sm text-accent">See all →</Link>
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+          {featured.map((e) => <ExerciseCard key={e.id} e={e} />)}
+        </div>
+      </section>
+
+      <section className="grid gap-4 md:grid-cols-3">
+        {[
+          ["🎞️", "Animated demos", "Every exercise loops between start and finish positions, with slow tempo for learning and a side-by-side view."],
+          ["🧭", "Guided steps", "Follow instructions one step at a time with auto-advance and optional read-aloud so you can keep your eyes on form."],
+          ["📈", "Build, train, log", "Generate a workout from your equipment and target muscles, run it with set tracking and rest timers, and review your history."],
+        ].map(([i, t, d]) => (
+          <div key={t} className="card p-6">
+            <div className="mb-3 text-3xl">{i}</div>
+            <h3 className="mb-1 font-semibold">{t}</h3>
+            <p className="text-sm text-muted">{d}</p>
+          </div>
+        ))}
+      </section>
     </div>
   );
 }
