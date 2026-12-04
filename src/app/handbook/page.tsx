@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/volta";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import Link from "next/link";
 import ExerciseCard from "@/components/ExerciseCard";
@@ -10,30 +11,23 @@ import { toCard } from "@/lib/cards";
 
 export const metadata = { title: "Training handbook", description: "How to train at beginner, intermediate and advanced level: weekly plans, sets and reps, progression and form." };
 
-const ACCENT = ["from-emerald-400/20", "from-accent/20", "from-hot/25"];
 
 export default function Handbook() {
   const programs = allPrograms();
   return (
-    <div className="mx-auto max-w-6xl">
-      <header className="mb-10 grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-end">
-        <div>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-accent">The GymFlow handbook</p>
-          <h1 className="font-display text-5xl font-semibold leading-[0.95] sm:text-6xl">Train smarter<br /><span className="text-accent">at every level.</span></h1>
-          <p className="mt-4 max-w-xl text-lg text-muted">
-            Pick your level to see how often to train, how many sets and reps to do, how to progress, and the moves worth mastering. Each level links straight to ready-made workouts.
-          </p>
-        </div>
-        <nav className="grid grid-cols-3 gap-2" aria-label="Choose your level">
+    <div>
+      <PageHero kicker="The GymFlow handbook" title={["Train smarter", "at every level"]} stats={[{ k: "3", v: "levels" }, { k: String(GLOSSARY.length), v: "terms" }]}
+        sub="Pick your level to see how often to train, how many sets and reps to do, how to progress, and the moves worth mastering. Each level links straight to ready-made workouts.">
+        <nav className="grid gap-2 sm:grid-cols-3" aria-label="Choose your level">
           {LEVELS_GUIDE.map((l, i) => (
-            <a key={l.key} href={`#${l.key}`} className={`card bg-gradient-to-b ${ACCENT[i]} to-transparent p-4 transition hover:-translate-y-0.5 hover:border-accent/60`}>
-              <LevelBars n={l.difficulty} />
-              <div className="mt-2 font-display text-xl font-semibold leading-none">{l.title}</div>
-              <div className="mt-1 text-xs text-muted">{l.experience.split("(")[1]?.replace(")", "") ?? l.experience}</div>
+            <a key={l.key} href={`#${l.key}`} className={`rounded-[1.25rem] p-4 transition hover:-translate-y-0.5 ${i === 1 ? "bg-fg text-white" : "bg-white text-fg"}`}>
+              <span className="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] opacity-60">0{i + 1}{i === 1 && <span className="rounded-full bg-accent px-2 py-0.5 text-white opacity-100">Most popular</span>}</span>
+              <div className="mt-3 font-display text-2xl leading-none">{l.title}</div>
+              <div className="mt-1 text-xs opacity-60">{l.experience.split("(")[1]?.replace(")", "") ?? l.experience}</div>
             </a>
           ))}
         </nav>
-      </header>
+      </PageHero>
 
       {/* Fundamentals */}
       <section className="mb-14">
@@ -77,13 +71,13 @@ export default function Handbook() {
           .sort((a, b) => Number(b.focus === l.focusQuery) - Number(a.focus === l.focusQuery) || Number(!!b.featured) - Number(!!a.featured)).slice(0, 3);
         return (
           <section key={l.key} id={l.key} className="mb-16 scroll-mt-20">
-            <Reveal className={`card mb-6 bg-gradient-to-br ${ACCENT[i]} to-transparent p-6 sm:p-8`}>
+            <Reveal className={`mb-6 rounded-[1.75rem] p-6 sm:p-10 ${i === 1 ? "bg-fg text-white" : "card"}`}>
               <div className="flex flex-wrap items-center gap-3">
                 <LevelBars n={l.difficulty} />
-                <span className="text-xs font-semibold uppercase tracking-widest text-muted">{l.experience}</span>
+                <span className="text-[11px] uppercase tracking-[0.18em] opacity-60">0{i + 1} · {l.experience}</span>
               </div>
-              <h2 className="mt-2 font-display text-4xl font-semibold sm:text-5xl">{l.title}: <span className="text-accent">{l.tagline}</span></h2>
-              <p className="mt-3 max-w-3xl text-muted">{l.goal}</p>
+              <h2 className="mt-4 font-display text-5xl leading-[0.95] tracking-[-0.045em] sm:text-7xl">{l.title}, <span className="opacity-45">{l.tagline.replace(/\.$/, "").toLowerCase()}</span></h2>
+              <p className="mt-4 max-w-3xl opacity-70">{l.goal}</p>
             </Reveal>
 
             <Reveal className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
@@ -93,7 +87,7 @@ export default function Handbook() {
                   {l.week.map((d) => {
                     const rest = /rest/i.test(d.session) && !/\//.test(d.session);
                     return (
-                      <div key={d.day} className={`flex min-h-28 flex-col rounded-xl p-2 ${rest ? "bg-panel-2/50 text-muted" : /full|upper|lower|push|pull|legs/i.test(d.session) ? "bg-accent text-accent-ink" : "bg-panel-2"}`}>
+                      <div key={d.day} className={`flex min-h-28 flex-col rounded-xl p-2 ${rest ? "bg-panel-2/50 text-muted" : /full|upper|lower|push|pull|legs/i.test(d.session) ? "bg-fg text-white" : "bg-panel-2"}`}>
                         <span className="text-[11px] font-bold uppercase">{d.day}</span>
                         <span className="mt-auto text-[11px] leading-tight">{d.session}</span>
                       </div>
@@ -169,8 +163,8 @@ function LevelBars({ n }: { n: number }) {
 function SectionTitle({ kicker, title, sub }: { kicker: string; title: string; sub?: string }) {
   return (
     <div className="mb-5">
-      <p className="text-xs font-semibold uppercase tracking-widest text-accent">{kicker}</p>
-      <h2 className="font-display text-3xl font-semibold ">{title}</h2>
+      <p className="mb-3 text-[11px] uppercase tracking-[0.18em] text-muted">{kicker}</p>
+      <h2 className="font-display text-4xl tracking-[-0.045em] sm:text-5xl">{title.split(" ").slice(0, -1).join(" ")} <span className="text-muted/80">{title.split(" ").slice(-1)}</span></h2>
       {sub && <p className="mt-1 text-sm text-muted">{sub}</p>}
     </div>
   );

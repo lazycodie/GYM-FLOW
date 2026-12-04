@@ -41,15 +41,15 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
 
   return (
     <article>
-      <nav className="mb-4 text-sm text-muted">
+      <nav className="mb-5 text-[11px] uppercase tracking-[0.18em] text-muted">
         <Link href="/" className="hover:text-fg">Muscles</Link> /{" "}
         {group && <><Link href={`/muscles/${group.slug}`} className="hover:text-fg">{group.name}</Link> / </>}
         <span className="text-fg">{e.name}</span>
       </nav>
 
-      <header className="mb-5 flex flex-wrap items-start justify-between gap-4">
+      <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl font-semibold leading-none sm:text-5xl">{e.name}</h1>
+          <h1 className="font-display text-5xl leading-[0.92] tracking-[-0.05em] sm:text-7xl">{e.name.split(" ").length > 1 ? <>{e.name.split(" ").slice(0, -1).join(" ")} <span className="text-muted/80">{e.name.split(" ").slice(-1)}</span></> : e.name}</h1>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <span className="chip gap-1 py-0.5 pl-0.5 text-fg"><EquipmentIcon name={e.equipment ?? "other"} className="h-5 w-5" />{EQUIPMENT_LABEL[e.equipment ?? "other"]}</span>
             <span className="chip gap-1 text-fg">
@@ -79,7 +79,7 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
             {e.artMuscles?.length ? (
               <div className="grid grid-cols-3 gap-2">
                 {e.artMuscles.slice(0, 6).map((m, i) => (
-                  <figure key={m} className={`overflow-hidden rounded-xl p-1 text-center transition ${i === 0 ? "bg-white ring-2 ring-accent shadow-[0_0_20px_rgba(255,61,31,.45)]" : "bg-white/80 opacity-80"}`}>
+                  <figure key={m} className={`overflow-hidden rounded-xl p-1 text-center transition ${i === 0 ? "bg-white ring-2 ring-accent shadow-[0_0_20px_rgba(31,63,240,.35)]" : "bg-white/80 opacity-80"}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={muscleArtUrl(m)} alt={titleCase(m.replace(/_/g, " "))} loading="lazy" className="aspect-square w-full object-contain" />
                     <figcaption className="pb-1 text-[11px] font-semibold leading-tight text-[#1d242c]">{titleCase(m.replace(/_/g, " "))}</figcaption>
@@ -115,7 +115,7 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
       </div>
 
       <Reveal className="mt-8">
-        <h2 className="mb-1 font-display text-3xl font-semibold ">How to do it · <span className="text-accent">step by step</span></h2>
+        <h2 className="mb-1 font-display text-4xl tracking-[-0.045em] sm:text-5xl">How to do it, <span className="text-muted/80">step by step</span></h2>
         <p className="mb-4 text-sm text-muted">Follow the pictures. Each card shows the position for that step.</p>
         <StepGuide steps={e.instructions} frames={stepFrames} name={e.name} line={isLineArt(e)} />
       </Reveal>

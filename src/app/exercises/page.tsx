@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/volta";
 import ExerciseBrowser from "@/components/ExerciseBrowser";
 import { ALL_MUSCLES, allSummaries } from "@/lib/exercises";
 
@@ -7,8 +8,8 @@ export default function LibraryPage() {
   const items = allSummaries();
   return (
     <div>
-      <h1 className="mb-2 font-display text-5xl font-semibold ">Exercise <span className="text-accent">library</span></h1>
-      <p className="mb-6 text-muted">{items.length} exercises with animated demos and step-by-step instructions.</p>
+      <PageHero kicker="Exercise library" title={["Every", "exercise"]} stats={[{ k: String(items.length), v: "exercises" }, { k: String(ALL_MUSCLES.length), v: "muscles" }]}
+        sub={<>{items.length} exercises with colour animations, muscle close-ups, step-by-step pictures and video. Search or filter by muscle, equipment and level.</>} />
       <ExerciseBrowser items={items} muscles={ALL_MUSCLES} />
     </div>
   );

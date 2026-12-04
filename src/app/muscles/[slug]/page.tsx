@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Anatomy from "@/components/Anatomy";
+import { PageHero } from "@/components/volta";
 import ExerciseBrowser from "@/components/ExerciseBrowser";
 import {
   ALL_MUSCLES, MUSCLE_GROUPS, exercisesForGroup, exercisesForMuscle, groupForMuscle, muscleSlug, slugToMuscle, summarize, titleCase,
@@ -35,21 +35,18 @@ export default async function MusclePage({ params }: { params: Promise<{ slug: s
 
   return (
     <div>
-      <nav className="mb-4 text-sm text-muted"><Link href="/" className="hover:text-fg">Muscles</Link> / <span className="text-fg">{r.title}</span></nav>
-      <div className="mb-8 grid items-center gap-6 md:grid-cols-[1fr_auto]">
-        <div>
-          <h1 className="font-display text-5xl font-semibold ">{r.title} <span className="text-accent">exercises</span></h1>
-          <p className="mt-3 max-w-2xl text-muted">{r.group.blurb} Filter by equipment and level, hover a card to preview the movement, and open it for the full guide.</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {MUSCLE_GROUPS.map((g) => (
-              <Link key={g.slug} href={`/muscles/${g.slug}`}
-                className={`rounded-full border px-3 py-1 text-xs ${g.slug === r.group.slug ? "border-accent text-accent" : "border-line text-muted hover:text-fg"}`}>{g.name}</Link>
-            ))}
-          </div>
-          <Link href={`/generator?muscles=${encodeURIComponent(focus.join(","))}`} className="btn-primary mt-5">Generate a {r.title.toLowerCase()} workout</Link>
+      <PageHero kicker={`Muscles / ${r.title}`} title={[r.title, "exercises"]} stats={[{ k: String(r.list.length), v: "exercises" }]}
+        sub={<>
+          {r.group.blurb} Filter by equipment and level, hover a card to preview the movement, and open it for the full guide.
+          <Link href={`/generator?muscles=${encodeURIComponent(focus.join(","))}`} className="mt-4 flex w-fit rounded-full bg-white px-5 py-2.5 text-sm font-medium text-fg transition hover:bg-fg hover:text-white">Generate a {r.title.toLowerCase()} workout</Link>
+        </>}>
+        <div className="flex flex-wrap gap-2">
+          {MUSCLE_GROUPS.map((g) => (
+            <Link key={g.slug} href={`/muscles/${g.slug}`}
+              className={`rounded-full px-3.5 py-1.5 text-xs transition ${g.slug === r.group.slug ? "bg-white text-fg" : "bg-white/10 text-white/80 ring-1 ring-white/20 hover:bg-white/20"}`}>{g.name}</Link>
+          ))}
         </div>
-        <div className="card hidden h-56 w-72 p-3 md:block"><Anatomy primary={focus} /></div>
-      </div>
+      </PageHero>
       <ExerciseBrowser items={r.list.map(summarize)} muscles={r.muscles} initialMuscle={r.initial} />
     </div>
   );

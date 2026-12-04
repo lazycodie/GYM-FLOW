@@ -28,7 +28,7 @@ export default function Header() {
           {NAV.map((n) => (
             <Link key={n.href} href={n.href}
               className={`relative rounded-full px-3.5 py-1.5 text-sm transition-colors ${active(n.href) ? "text-white" : "text-muted hover:text-fg"}`}>
-              {active(n.href) && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-accent" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+              {active(n.href) && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-fg" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
               <span className="relative">{n.label}</span>
             </Link>
           ))}
@@ -42,7 +42,7 @@ export default function Header() {
         <motion.nav initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="grid gap-1 border-t border-line bg-panel px-4 py-2 lg:hidden">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setOpen(false)}
-              className={`rounded-full px-4 py-2 text-sm ${active(n.href) ? "bg-accent text-white" : "text-muted"}`}>
+              className={`rounded-full px-4 py-2 text-sm ${active(n.href) ? "bg-fg text-white" : "text-muted"}`}>
               {n.label}
             </Link>
           ))}

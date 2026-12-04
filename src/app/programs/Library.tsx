@@ -41,7 +41,7 @@ function Bars({ n, dark = false }: { n: number; dark?: boolean }) {
 export function WorkoutCard({ p }: { p: LibraryCard }) {
   return (
     <Link href={`/programs/${p.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-panel text-fg transition duration-300 hover:-translate-y-1 hover:border-accent/70 hover:shadow-[0_20px_50px_-20px_rgba(255,45,22,.45)]">
+      className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-panel text-fg transition duration-300 hover:-translate-y-1 hover:border-fg/30 hover:shadow-[0_24px_60px_-28px_rgba(12,12,14,.35)]">
       <div className="flex items-start justify-between gap-2 px-4 pt-4">
         <div className="min-w-0">
           <h3 className="truncate font-display text-3xl font-semibold leading-none ">{p.name}</h3>
@@ -74,7 +74,7 @@ const kitIcon = (k: string) => KIT_ICON[k] ?? "other";
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button onClick={onClick} aria-pressed={on}
-      className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition ${on ? "border-accent bg-accent text-accent-ink" : "border-line text-muted hover:border-accent/60 hover:text-fg"}`}>
+      className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition ${on ? "border-fg bg-fg text-white" : "border-line text-muted hover:border-fg/40 hover:text-fg"}`}>
       {children}
     </button>
   );

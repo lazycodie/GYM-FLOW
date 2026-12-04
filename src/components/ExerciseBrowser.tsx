@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { ExerciseSummary } from "@/lib/meta";
 import { CATEGORIES, EQUIPMENT, LEVELS } from "@/lib/meta";
 import { CURATED_VIDEOS } from "@/data/videos";
@@ -20,6 +20,10 @@ export default function ExerciseBrowser({
   const [drawnOnly, setDrawnOnly] = useState(false);
   const [sort, setSort] = useState("relevance");
   const [limit, setLimit] = useState(PAGE);
+  useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get("q");
+    if (v) setQ(v);
+  }, []);
 
   const filtered = useMemo(() => {
     const terms = q.toLowerCase().split(/\s+/).filter(Boolean);

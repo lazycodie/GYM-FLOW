@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  /* Aggressive dark palette: carbon black, white type, blood-orange red */
-  --bg: #08090a;
-  --panel: #121315;
-  --panel-2: #1b1d20;
-  --line: #2a2d31;
-  --fg: #f6f6f4;
-  --muted: #9b9ea3;
-  --accent: #ff2d16;
+  /* Premium studio palette: cool grey canvas, ink black, electric cobalt; signal orange for muscles */
+  --bg: #ebebec;
+  --panel: #f8f8f8;
+  --panel-2: #e1e1e3;
+  --line: #d5d5d8;
+  --fg: #0c0c0e;
+  --muted: #7b7c82;
+  --accent: #1f3ff0;
   --accent-ink: #ffffff;
-  --hot: #ff2d16;
+  --hot: #ff4b1f;
   --slate: #3e5563;
 }
 
@@ -29,14 +29,15 @@
   --font-display: var(--font-display);
 }
 
-html { color-scheme: dark; }
+html { color-scheme: light; }
 body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-inter), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-.font-display { letter-spacing: -0.02em; text-transform: uppercase; font-weight: 800 !important; }
+.font-display { letter-spacing: -0.045em; font-weight: 500 !important; }
+.two-tone > span:last-child { color: var(--muted); }
 
 @utility chip {
   @apply inline-flex items-center rounded-full border border-line bg-panel-2 px-2.5 py-0.5 text-xs capitalize text-muted;
@@ -45,16 +46,16 @@ body {
   @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition active:scale-[.98] disabled:opacity-40;
 }
 @utility btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition active:scale-[.98] disabled:opacity-40 bg-accent text-accent-ink shadow-[0_8px_30px_-8px_rgba(255,45,22,.6)] hover:brightness-110;
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition active:scale-[.98] disabled:opacity-40 bg-fg text-white hover:bg-accent;
 }
 @utility btn-ghost {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition active:scale-[.98] disabled:opacity-40 border border-fg/20 bg-transparent text-fg hover:border-fg/60 hover:bg-fg/5;
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition active:scale-[.98] disabled:opacity-40 border border-fg/15 bg-panel text-fg hover:border-fg/50;
 }
-@utility card { @apply rounded-2xl border border-line bg-panel; }
+@utility card { @apply rounded-[1.75rem] border border-line/60 bg-panel; }
 
 @keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgb(255 45 22 / .5); }
-  100% { box-shadow: 0 0 0 12px rgb(255 45 22 / 0); }
+  0% { box-shadow: 0 0 0 0 rgb(31 63 240 / .45); }
+  100% { box-shadow: 0 0 0 12px rgb(31 63 240 / 0); }
 }
 .pulse-ring { animation: pulse-ring 1.6s infinite; }
 

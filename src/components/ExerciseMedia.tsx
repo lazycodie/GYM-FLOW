@@ -26,7 +26,7 @@ export default function ExerciseMedia({ id, name, art, drawing, photos, primary,
         {tabs.map((t) => (
           <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)}
             className={`relative flex-1 shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors ${tab === t.key ? "text-white" : "text-muted hover:text-fg"}`}>
-            {tab === t.key && <motion.span layoutId="media-tab" className="absolute inset-0 rounded-full bg-accent" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+            {tab === t.key && <motion.span layoutId="media-tab" className="absolute inset-0 rounded-full bg-fg" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
             <span className="relative">{t.label}</span>
           </button>
         ))}
@@ -40,7 +40,7 @@ export default function ExerciseMedia({ id, name, art, drawing, photos, primary,
               {muscles.slice(0, 5).map((m, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img key={m.src} src={m.src} alt="" title={m.label}
-                  className={`h-14 w-14 rounded-lg bg-white object-contain sm:h-16 sm:w-16 ${i === 0 ? "ring-2 ring-accent shadow-[0_0_16px_rgba(255,61,31,.6)]" : "opacity-60"}`} />
+                  className={`h-14 w-14 rounded-lg bg-white object-contain sm:h-16 sm:w-16 ${i === 0 ? "ring-2 ring-accent shadow-[0_0_16px_rgba(31,63,240,.45)]" : "opacity-60"}`} />
               ))}
             </div>
           )}
