@@ -1,5 +1,5 @@
 "use client";
-import { animate, motion, MotionConfig, useInView, useMotionValue, useTransform, type HTMLMotionProps } from "framer-motion";
+import { animate, motion, MotionConfig, useInView, useMotionValue, useScroll, useSpring, useTransform, type HTMLMotionProps } from "framer-motion";
 import { useEffect, useRef } from "react";
 
 /* Shared motion language: soft "expo-out" easing, short distances, never bouncy on content. */
@@ -80,3 +80,27 @@ export { motion };
 
 /** motion.div as a named client component, usable from server components. */
 export const MotionDiv = motion.div;
+
+/** Thin red bar at the top of the page that fills as you scroll. */
+export function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 40, mass: 0.3 });
+  return <motion.div aria-hidden style={{ scaleX }} className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-accent" />;
+}
+
+/** Endless horizontal ticker. */
+export function Marquee({ items, className = "", speed = 40 }: { items: string[]; className?: string; speed?: number }) {
+  const row = [...items, ...items];
+  return (
+    <div className={`overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] ${className}`}>
+      <motion.div className="flex w-max gap-8 whitespace-nowrap" animate={{ x: ["0%", "-50%"] }} transition={{ duration: speed, ease: "linear", repeat: Infinity }}>
+        {row.map((t, i) => (
+          <span key={i} className="flex items-center gap-8 font-display text-3xl sm:text-5xl">
+            <span className={i % 2 ? "text-transparent [-webkit-text-stroke:1px_var(--muted)]" : "text-fg"}>{t}</span>
+            <span className="h-2.5 w-2.5 rotate-45 bg-accent" />
+          </span>
+        ))}
+      </motion.div>
+    </div>
+  );
+}

@@ -7,7 +7,7 @@ import { CURATED_VIDEOS } from "@/data/videos";
 import { allPrograms } from "@/lib/programData";
 import { LEVELS_GUIDE } from "@/lib/handbook";
 import { toCard } from "@/lib/cards";
-import { CountUp, Float, LineReveal, Reveal, Stagger, StaggerItem, MotionDiv } from "@/components/motion";
+import { CountUp, Float, LineReveal, Marquee, Reveal, Stagger, StaggerItem, MotionDiv } from "@/components/motion";
 import { WorkoutCard } from "@/app/programs/Library";
 import { artUrl } from "@/lib/meta";
 import { ALL_MUSCLES, MUSCLE_GROUPS, exercises, exercisesForGroup, getExercise, summarize } from "@/lib/exercises";
@@ -21,20 +21,20 @@ export default function Home() {
 
   return (
     <div className="space-y-16">
-      <section className="relative -mx-4 overflow-hidden rounded-none bg-[linear-gradient(105deg,#3e5563_0%,#6f8b98_38%,#bcdbea_70%,#d8f2fd_100%)] text-white sm:mx-0 sm:rounded-[2rem]">
+      <section className="relative -mx-4 overflow-hidden rounded-none border-y border-line bg-[radial-gradient(60%_80%_at_78%_45%,rgba(255,45,22,.28),transparent_70%),linear-gradient(180deg,#0d0e10,#08090a)] text-white sm:mx-0 sm:rounded-[2rem] sm:border">
         <div className="grid min-h-[34rem] items-center lg:grid-cols-[1.05fr_1fr]">
           <div className="relative z-10 px-6 py-12 sm:px-12">
-            <p className="mb-5 text-sm text-white/75"><CountUp to={exercises.length} /> exercises · <CountUp to={programs.length} /> workouts · free</p>
-            <h1 className="font-display text-5xl font-medium leading-[0.98] sm:text-6xl xl:text-7xl">
-              <LineReveal lines={["Train with", "a plan, not", <span key="g" className="text-[#ffd2c7]">guesswork.</span>]} />
+            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-white/80"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" /><CountUp to={exercises.length} /> exercises · <CountUp to={programs.length} /> workouts · free</p>
+            <h1 className="font-display text-5xl leading-[0.92] sm:text-6xl xl:text-7xl">
+              <LineReveal lines={["Train with", "a plan.", <span key="g" className="text-accent">Not guesswork.</span>]} />
             </h1>
             <Reveal delay={0.35} y={16}>
             <p className="mt-6 max-w-md text-lg text-white/80">
               Illustrated how-tos for every exercise, ready-made workouts for every level, and a handbook that explains the why.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="/programs" className="group inline-flex items-center gap-3 rounded-full bg-white py-1.5 pl-6 pr-1.5 font-medium text-fg shadow-lg shadow-black/10 transition hover:bg-white/90">
-                Find a workout <span className="grid h-9 w-9 place-items-center rounded-full bg-accent text-white transition-transform duration-300 group-hover:translate-x-1">→</span>
+              <Link href="/programs" className="group inline-flex items-center gap-3 rounded-full bg-accent py-1.5 pl-6 pr-1.5 font-semibold text-white shadow-[0_10px_40px_-8px_rgba(255,45,22,.7)] transition hover:brightness-110">
+                Find a workout <span className="grid h-9 w-9 place-items-center rounded-full bg-black/25 text-white transition-transform duration-300 group-hover:translate-x-1">→</span>
               </Link>
               <Link href="/handbook" className="rounded-full border border-white/40 px-6 py-3 font-medium text-white transition hover:bg-white/10">Read the handbook</Link>
             </div>
@@ -47,10 +47,12 @@ export default function Home() {
           </div>
           <MotionDiv className="relative mx-auto aspect-square w-full max-w-[34rem] self-end"
             initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}>
-            <Float amount={8} duration={7} className="h-full w-full">
+            <div aria-hidden className="absolute inset-[6%] animate-[spin_14s_linear_infinite] rounded-full bg-[conic-gradient(from_0deg,transparent_0deg,#ff2d16_80deg,transparent_160deg,transparent_360deg)] opacity-80 blur-[2px]" />
+            <div aria-hidden className="absolute inset-[6%] rounded-full border border-white/10" />
+            <Float amount={8} duration={7} className="absolute inset-[8%] overflow-hidden rounded-full bg-[#d8f2fd] shadow-[0_0_80px_-10px_rgba(255,45,22,.55)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={artUrl("crescent-lunge-main.webp")} alt="Athlete in a crescent lunge reaching overhead" fetchPriority="high"
-              className="h-full w-full object-contain [mask-image:radial-gradient(closest-side,#000_72%,transparent_100%)]" />
+              className="h-full w-full scale-[1.08] object-contain" />
             </Float>
             {[
               { x: 44, y: 9, label: "Every exercise illustrated", side: "r" },
@@ -60,13 +62,15 @@ export default function Home() {
               <MotionDiv key={h.label} className="absolute hidden sm:block" style={{ left: `${h.x}%`, top: `${h.y}%` }}
                 initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.9 + i * 0.25 }}>
-                <span className="hotspot relative block h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent ring-4 ring-white/70" />
-                <span className={`absolute top-0 -translate-y-1/2 whitespace-nowrap rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-fg shadow-lg backdrop-blur ${h.side === "r" ? "left-5" : "right-5"}`}>{h.label}</span>
+                <span className="hotspot relative block h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent ring-4 ring-black/60" />
+                <span className={`absolute top-0 -translate-y-1/2 whitespace-nowrap rounded-full border border-white/15 bg-black/70 px-3 py-1.5 text-xs font-semibold text-white shadow-lg backdrop-blur ${h.side === "r" ? "left-5" : "right-5"}`}>{h.label}</span>
               </MotionDiv>
             ))}
           </MotionDiv>
         </div>
       </section>
+
+      <Marquee className="-mx-4 -mt-8 py-2 sm:mx-0" items={["Squat", "Deadlift", "Bench press", "Pull-up", "Overhead press", "Hip thrust", "Row", "Lunge", "Push-up", "Plank"]} />
 
       <section className="grid items-center gap-8 lg:grid-cols-[1fr_1.2fr]">
         <div>

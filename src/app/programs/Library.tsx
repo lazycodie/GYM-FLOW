@@ -41,13 +41,13 @@ function Bars({ n, dark = false }: { n: number; dark?: boolean }) {
 export function WorkoutCard({ p }: { p: LibraryCard }) {
   return (
     <Link href={`/programs/${p.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl bg-white text-neutral-900 ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-accent/10">
+      className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-panel text-fg transition duration-300 hover:-translate-y-1 hover:border-accent/70 hover:shadow-[0_20px_50px_-20px_rgba(255,45,22,.45)]">
       <div className="flex items-start justify-between gap-2 px-4 pt-4">
         <div className="min-w-0">
           <h3 className="truncate font-display text-3xl font-semibold leading-none ">{p.name}</h3>
-          <p className="mt-1 truncate text-[11px] font-bold uppercase tracking-widest text-neutral-500">{p.desc.replace(/^A |\.$/g, "")}</p>
+          <p className="mt-1 truncate text-[11px] font-bold uppercase tracking-widest text-muted">{p.desc.replace(/^A |\.$/g, "")}</p>
         </div>
-        {p.featured && <span className="shrink-0 rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">Pick</span>}
+        {p.featured && <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">Pick</span>}
       </div>
       <div className="grid grid-cols-3 gap-1.5 p-3">
         {p.thumbs.map((t, i) => (
@@ -55,14 +55,14 @@ export function WorkoutCard({ p }: { p: LibraryCard }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={t.src} alt={t.name} loading="lazy"
               className={`aspect-square w-full rounded-lg ${t.kind === "art" ? "bg-[#d8f2fd] object-contain" : t.kind === "line" ? "object-contain p-1" : "object-cover grayscale contrast-125"}`} />
-            <figcaption className="mt-0.5 truncate text-[10px] leading-tight text-neutral-600"><b className="text-neutral-900">{t.reps}</b></figcaption>
+            <figcaption className="mt-0.5 truncate text-[10px] leading-tight text-muted"><b className="text-fg">{t.reps}</b></figcaption>
           </figure>
         ))}
       </div>
-      <div className="mt-auto flex items-center justify-between gap-2 border-t border-neutral-200 bg-neutral-50 px-4 py-2.5 text-xs">
-        <span className="flex items-center gap-1.5 font-semibold"><Bars n={p.difficulty} dark /> {DIFF_LABEL[p.difficulty]}</span>
-        <span className="text-neutral-500">{p.minutes} min · {p.moves} moves</span>
-        <span className="flex items-center gap-1 text-neutral-600"><EquipmentIcon name={kitIcon(p.kit)} className="h-5 w-5" /></span>
+      <div className="mt-auto flex items-center justify-between gap-2 border-t border-line bg-panel-2 px-4 py-2.5 text-xs">
+        <span className="flex items-center gap-1.5 font-semibold"><Bars n={p.difficulty} /> {DIFF_LABEL[p.difficulty]}</span>
+        <span className="text-muted">{p.minutes} min · {p.moves} moves</span>
+        <span className="flex items-center gap-1 text-muted"><EquipmentIcon name={kitIcon(p.kit)} className="h-5 w-5" /></span>
       </div>
     </Link>
   );

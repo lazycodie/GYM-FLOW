@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
-import { MotionProvider } from "@/components/motion";
+import { MotionProvider, ScrollProgress } from "@/components/motion";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const display = Inter_Tight({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display" });
+const display = Inter_Tight({ subsets: ["latin"], weight: ["600", "700", "800", "900"], variable: "--font-display" });
 
 export const metadata: Metadata = {
   title: { default: "GymFlow — Exercise Library & Workout Builder", template: "%s · GymFlow" },
@@ -17,6 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className={`${inter.variable} ${display.variable} min-h-screen antialiased`}>
+        <ScrollProgress />
         <Header />
         <main className="mx-auto max-w-7xl px-4 pb-24 pt-6 sm:px-6"><MotionProvider>{children}</MotionProvider></main>
         <footer className="border-t border-line py-8 text-center text-xs text-muted">

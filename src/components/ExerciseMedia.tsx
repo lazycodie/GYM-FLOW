@@ -25,8 +25,8 @@ export default function ExerciseMedia({ id, name, art, drawing, photos, primary,
       <div className="-mx-1 mb-3 flex gap-1 overflow-x-auto rounded-full bg-panel-2 p-1 [scrollbar-width:none]" role="tablist">
         {tabs.map((t) => (
           <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)}
-            className={`relative flex-1 shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors ${tab === t.key ? "text-bg" : "text-muted hover:text-fg"}`}>
-            {tab === t.key && <motion.span layoutId="media-tab" className="absolute inset-0 rounded-full bg-fg" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+            className={`relative flex-1 shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors ${tab === t.key ? "text-white" : "text-muted hover:text-fg"}`}>
+            {tab === t.key && <motion.span layoutId="media-tab" className="absolute inset-0 rounded-full bg-accent" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
             <span className="relative">{t.label}</span>
           </button>
         ))}
