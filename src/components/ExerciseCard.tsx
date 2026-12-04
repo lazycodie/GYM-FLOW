@@ -5,6 +5,7 @@ import type { ExerciseSummary } from "@/lib/meta";
 import { frames } from "@/lib/meta";
 import FavoriteButton from "./FavoriteButton";
 import EquipmentIcon, { EQUIPMENT_LABEL } from "./EquipmentIcon";
+import Anatomy, { bestSide } from "./Anatomy";
 
 const LEVEL_DOTS: Record<string, number> = { beginner: 1, intermediate: 2, expert: 3 };
 
@@ -27,11 +28,13 @@ export default function ExerciseCard({ e, reps }: { e: ExerciseSummary; reps?: s
               className={`absolute inset-0 h-full w-full object-contain ${hover ? "animate-[flip_1.4s_ease-in-out_infinite]" : "opacity-0"}`} />
           )}
         </div>
+        <Anatomy primary={e.primaryMuscles} secondary={e.secondaryMuscles} view={bestSide(e.primaryMuscles)} tone="light"
+          className="pointer-events-none absolute bottom-1 right-1 h-[42%] w-[22%] rounded-md bg-white/85" label={`Works ${e.primaryMuscles.join(", ")}`} />
         <div className="absolute right-2 top-2"><FavoriteButton id={e.id} small /></div>
         <span className="absolute bottom-2 left-2 flex items-center gap-1 rounded-md bg-black/75 py-0.5 pl-0.5 pr-2 text-[11px] text-white">
           <EquipmentIcon name={e.equipment} className="h-5 w-5" />{EQUIPMENT_LABEL[e.equipment] ?? e.equipment}
         </span>
-        {reps && <span className="absolute bottom-2 right-2 rounded-md bg-black px-2 py-0.5 font-display text-sm font-bold text-white">{reps}</span>}
+        {reps && <span className="absolute left-2 top-2 rounded-md bg-black px-2 py-0.5 font-display text-sm font-bold text-white">{reps}</span>}
       </div>
       <div className="p-3">
         <h3 className="line-clamp-2 font-semibold leading-snug group-hover:text-accent">{e.name}</h3>

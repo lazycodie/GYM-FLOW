@@ -1,15 +1,17 @@
 "use client";
 import { useState } from "react";
 import MotionPlayer from "./MotionPlayer";
+import ExercisePlate from "./ExercisePlate";
 import VideoPanel from "./VideoPanel";
 import { CURATED_VIDEOS } from "@/data/videos";
 
-type Tab = "drawing" | "photo" | "video";
+type Tab = "guide" | "drawing" | "photo" | "video";
 
 /** SmartWorkout-style media hero: animated line drawing, photo demo and video in one place. */
-export default function ExerciseMedia({ id, name, drawing, photos }: { id: string; name: string; drawing: string[]; photos: string[] }) {
+export default function ExerciseMedia({ id, name, drawing, photos, primary, secondary }: { id: string; name: string; drawing: string[]; photos: string[]; primary: string[]; secondary: string[] }) {
   const tabs: { key: Tab; label: string }[] = [
-    ...(drawing.length ? [{ key: "drawing" as Tab, label: "✏️ Drawing" }] : []),
+    { key: "guide" as Tab, label: "🎯 Guide" },
+    ...(drawing.length ? [{ key: "drawing" as Tab, label: "✏️ Animation" }] : []),
     ...(photos.length ? [{ key: "photo" as Tab, label: "📷 Photo" }] : []),
     { key: "video", label: CURATED_VIDEOS[id] ? "▶ Video" : "▶ Video (add)" },
   ];
@@ -24,6 +26,10 @@ export default function ExerciseMedia({ id, name, drawing, photos }: { id: strin
           </button>
         ))}
       </div>
+      {tab === "guide" && (
+        <ExercisePlate name={name} frames={drawing.length ? drawing : photos} line={drawing.length > 0}
+          primary={primary} secondary={secondary} />
+      )}
       {tab === "drawing" && <MotionPlayer key="d" images={drawing} name={name} line />}
       {tab === "photo" && <MotionPlayer key="p" images={photos} name={name} />}
       {tab === "video" && <VideoPanel id={id} name={name} />}

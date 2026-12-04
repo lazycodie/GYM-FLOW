@@ -67,7 +67,7 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
 
       <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
         <section className="card p-4">
-          <ExerciseMedia id={e.id} name={e.name} drawing={drawing} photos={photos} />
+          <ExerciseMedia id={e.id} name={e.name} drawing={drawing} photos={photos} primary={e.primaryMuscles} secondary={e.secondaryMuscles} />
         </section>
 
         <aside className="space-y-6">
