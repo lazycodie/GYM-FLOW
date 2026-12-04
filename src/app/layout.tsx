@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
+import { MotionProvider } from "@/components/motion";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const display = Inter_Tight({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display" });
@@ -17,7 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className={`${inter.variable} ${display.variable} min-h-screen antialiased`}>
         <Header />
-        <main className="mx-auto max-w-7xl px-4 pb-24 pt-6 sm:px-6">{children}</main>
+        <main className="mx-auto max-w-7xl px-4 pb-24 pt-6 sm:px-6"><MotionProvider>{children}</MotionProvider></main>
         <footer className="border-t border-line py-8 text-center text-xs text-muted">
           Exercise data &amp; photos: <a className="underline" href="https://github.com/yuhonas/free-exercise-db">free-exercise-db</a> (public domain) ·
           Colour illustrations &amp; muscle close-ups: exercise data by <a className="underline" href="https://repdb.co" rel="nofollow">RepDB (repdb.co)</a> ·

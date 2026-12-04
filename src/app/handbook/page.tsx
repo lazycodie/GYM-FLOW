@@ -1,3 +1,4 @@
+import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import Link from "next/link";
 import ExerciseCard from "@/components/ExerciseCard";
 import Icon from "@/components/Icon";
@@ -37,9 +38,9 @@ export default function Handbook() {
       {/* Fundamentals */}
       <section className="mb-14">
         <SectionTitle kicker="For everyone" title="The fundamentals" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FUNDAMENTALS.map((f) => (
-            <article key={f.title} className="card p-5">
+            <StaggerItem key={f.title} className="card p-5">
               <div className="mb-3 flex items-center gap-3">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent/15 text-accent"><Icon name={f.icon} className="h-5 w-5" /></span>
                 <h3 className="font-display text-xl font-semibold ">{f.title}</h3>
@@ -47,9 +48,9 @@ export default function Handbook() {
               <ul className="space-y-2 text-sm text-muted">
                 {f.points.map((p) => <li key={p} className="flex gap-2"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><span>{p}</span></li>)}
               </ul>
-            </article>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </section>
 
       {/* Effort */}
@@ -76,16 +77,16 @@ export default function Handbook() {
           .sort((a, b) => Number(b.focus === l.focusQuery) - Number(a.focus === l.focusQuery) || Number(!!b.featured) - Number(!!a.featured)).slice(0, 3);
         return (
           <section key={l.key} id={l.key} className="mb-16 scroll-mt-20">
-            <div className={`card mb-6 bg-gradient-to-br ${ACCENT[i]} to-transparent p-6 sm:p-8`}>
+            <Reveal className={`card mb-6 bg-gradient-to-br ${ACCENT[i]} to-transparent p-6 sm:p-8`}>
               <div className="flex flex-wrap items-center gap-3">
                 <LevelBars n={l.difficulty} />
                 <span className="text-xs font-semibold uppercase tracking-widest text-muted">{l.experience}</span>
               </div>
               <h2 className="mt-2 font-display text-4xl font-semibold sm:text-5xl">{l.title}: <span className="text-accent">{l.tagline}</span></h2>
               <p className="mt-3 max-w-3xl text-muted">{l.goal}</p>
-            </div>
+            </Reveal>
 
-            <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
+            <Reveal className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
               <div className="card p-5">
                 <h3 className="mb-3 font-display text-xl font-semibold ">Your week</h3>
                 <div className="grid grid-cols-7 gap-1.5 text-center">
@@ -108,9 +109,9 @@ export default function Handbook() {
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
 
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <Reveal className="mt-4 grid gap-4 md:grid-cols-2">
               <div className="card p-5">
                 <h3 className="mb-3 flex items-center gap-2 font-display text-xl font-semibold "><Icon name="trophy" className="h-5 w-5 text-accent" /> How to progress</h3>
                 <ol className="space-y-2 text-sm text-muted">
@@ -123,20 +124,20 @@ export default function Handbook() {
                   {l.mistakes.map((m) => <li key={m} className="flex gap-2"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-hot" /><span>{m}</span></li>)}
                 </ul>
               </div>
-            </div>
+            </Reveal>
 
             <h3 className="mb-3 mt-8 font-display text-2xl font-semibold ">Moves to master</h3>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {moves.map((e) => <ExerciseCard key={e.id} e={e} />)}
-            </div>
+            <Stagger className="grid grid-cols-2 gap-3 sm:grid-cols-4" gap={0.05}>
+              {moves.map((e) => <StaggerItem key={e.id}><ExerciseCard e={e} /></StaggerItem>)}
+            </Stagger>
 
             <div className="mb-3 mt-8 flex items-end justify-between">
               <h3 className="font-display text-2xl font-semibold ">Workouts for this level</h3>
               <Link href="/programs" className="text-sm font-semibold text-accent hover:underline">All workouts →</Link>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {workouts.map((p) => <WorkoutCard key={p.slug} p={toCard(p)} />)}
-            </div>
+            <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {workouts.map((p) => <StaggerItem key={p.slug}><WorkoutCard p={toCard(p)} /></StaggerItem>)}
+            </Stagger>
           </section>
         );
       })}

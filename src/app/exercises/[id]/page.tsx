@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion";
 import Icon from "@/components/Icon";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -113,13 +114,13 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
         </aside>
       </div>
 
-      <section className="mt-8">
+      <Reveal className="mt-8">
         <h2 className="mb-1 font-display text-3xl font-semibold ">How to do it · <span className="text-accent">step by step</span></h2>
         <p className="mb-4 text-sm text-muted">Follow the pictures. Each card shows the position for that step.</p>
         <StepGuide steps={e.instructions} frames={stepFrames} name={e.name} line={isLineArt(e)} />
-      </section>
+      </Reveal>
 
-      <section className="mt-8 grid gap-6 md:grid-cols-2">
+      <Reveal className="mt-8 grid gap-6 md:grid-cols-2">
         <div className="card p-5">
           <h2 className="mb-3 font-display text-xl font-semibold "><Icon name="bulb" className="mr-1 inline h-5 w-5 text-accent" /> Tips</h2>
           <ul className="space-y-2.5 text-sm">
@@ -137,15 +138,15 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
           )}
           <Link href={`/generator?muscles=${encodeURIComponent(e.primaryMuscles.join(","))}`} className="btn-primary mt-4">Build a {e.primaryMuscles[0]} workout</Link>
         </div>
-      </section>
+      </Reveal>
 
       {related.length > 0 && (
-        <section className="mt-10">
+        <Reveal className="mt-10">
           <h2 className="mb-4 font-display text-2xl font-semibold ">Recommended alternatives</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {related.map((r) => <ExerciseCard key={r.id} e={r} />)}
           </div>
-        </section>
+        </Reveal>
       )}
     </article>
   );

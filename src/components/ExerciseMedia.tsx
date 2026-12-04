@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import MotionPlayer from "./MotionPlayer";
 import ExercisePlate from "./ExercisePlate";
 import VideoPanel from "./VideoPanel";
@@ -10,9 +11,9 @@ type Tab = "motion" | "guide" | "drawing" | "photo" | "video";
 /** SmartWorkout-style media hero: animated line drawing, photo demo and video in one place. */
 export default function ExerciseMedia({ id, name, art, drawing, photos, primary, secondary, muscles = [] }: { id: string; name: string; art: string[]; drawing: string[]; photos: string[]; primary: string[]; secondary: string[]; muscles?: { src: string; label: string }[] }) {
   // Looping start ↔ finish animation from the best pictures available (colour art → line art → photos).
-  const motion = art.length > 1 ? art : drawing.length > 1 ? drawing : photos;
+  const loop = art.length > 1 ? art : drawing.length > 1 ? drawing : photos;
   const tabs: { key: Tab; label: string }[] = [
-    ...(motion.length > 1 ? [{ key: "motion" as Tab, label: "Animation" }] : []),
+    ...(loop.length > 1 ? [{ key: "motion" as Tab, label: "Animation" }] : []),
     { key: "guide" as Tab, label: "Muscle guide" },
     ...(drawing.length && art.length ? [{ key: "drawing" as Tab, label: "Line art" }] : []),
     ...(photos.length ? [{ key: "photo" as Tab, label: "Photo" }] : []),
@@ -21,14 +22,17 @@ export default function ExerciseMedia({ id, name, art, drawing, photos, primary,
   const [tab, setTab] = useState<Tab>(tabs[0].key);
   return (
     <div>
-      <div className="mb-3 flex gap-1 rounded-xl bg-panel-2 p-1" role="tablist">
+      <div className="-mx-1 mb-3 flex gap-1 overflow-x-auto rounded-full bg-panel-2 p-1 [scrollbar-width:none]" role="tablist">
         {tabs.map((t) => (
           <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)}
-            className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold transition ${tab === t.key ? "bg-accent text-accent-ink" : "text-muted hover:text-fg"}`}>
-            {t.label}
+            className={`relative flex-1 shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors ${tab === t.key ? "text-bg" : "text-muted hover:text-fg"}`}>
+            {tab === t.key && <motion.span layoutId="media-tab" className="absolute inset-0 rounded-full bg-fg" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+            <span className="relative">{t.label}</span>
           </button>
         ))}
       </div>
+      <AnimatePresence mode="wait" initial={false}>
+      <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }}>
       {tab === "motion" && (
         <div className="relative">
           {muscles.length > 0 && (
@@ -40,7 +44,7 @@ export default function ExerciseMedia({ id, name, art, drawing, photos, primary,
               ))}
             </div>
           )}
-          <MotionPlayer key="m" images={motion} name={name} line={!art.length && drawing.length > 1} />
+          <MotionPlayer key="m" images={loop} name={name} line={!art.length && drawing.length > 1} />
         </div>
       )}
       {tab === "guide" && (
@@ -50,6 +54,8 @@ export default function ExerciseMedia({ id, name, art, drawing, photos, primary,
       {tab === "drawing" && <MotionPlayer key="d" images={drawing} name={name} line />}
       {tab === "photo" && <MotionPlayer key="p" images={photos} name={name} />}
       {tab === "video" && <VideoPanel id={id} name={name} />}
+      </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

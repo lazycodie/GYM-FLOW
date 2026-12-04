@@ -72,3 +72,6 @@ body {
 /* Hotspot callouts (hero) */
 @keyframes ping-soft { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(2.4); opacity: 0; } }
 .hotspot::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: var(--accent); animation: ping-soft 1.8s ease-out infinite; }
+
+/* Grid children may shrink below their content width (prevents sideways scroll on phones). */
+.grid > * { min-width: 0; }

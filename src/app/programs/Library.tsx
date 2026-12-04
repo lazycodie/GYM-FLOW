@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import EquipmentIcon from "@/components/EquipmentIcon";
 import Anatomy, { bestSide } from "@/components/Anatomy";
 import Icon from "@/components/Icon";
+import { motion } from "framer-motion";
+import { Reveal } from "@/components/motion";
 
 export interface CardThumb { src: string; name: string; reps: string; kind: "art" | "line" | "photo" }
 export interface LibraryCard {
@@ -162,7 +164,14 @@ export default function Library({ cards, focuses, kits, types }: { cards: Librar
             <button onClick={reset} className="text-muted hover:text-fg">Clear filters ✕</button>
           </div>
           {filtered.length ? (
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{filtered.map((p) => <WorkoutCard key={p.slug} p={p} />)}</div>
+            <motion.div key={`${focus}${kit}${type}${diff}${dur}${sort}`} className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3"
+              initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.03 } } }}>
+              {filtered.map((p, i) => (
+                <motion.div key={p.slug} variants={i < 12 ? { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } } : undefined}>
+                  <WorkoutCard p={p} />
+                </motion.div>
+              ))}
+            </motion.div>
           ) : (
             <p className="card p-8 text-center text-muted">No workouts match. Try removing a filter.</p>
           )}
@@ -189,7 +198,7 @@ function FocusIcon({ f }: { f: Opt }) {
 function Row({ title, sub, items, onAll }: { title: string; sub?: string; items: LibraryCard[]; onAll?: () => void }) {
   if (!items.length) return null;
   return (
-    <section>
+    <Reveal>
       <div className="mb-3 flex items-end justify-between gap-3">
         <div>
           <h2 className="font-display text-2xl font-semibold ">{title} <span className="text-base text-muted">({items.length})</span></h2>
@@ -200,6 +209,6 @@ function Row({ title, sub, items, onAll }: { title: string; sub?: string; items:
       <div className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:px-0">
         {items.slice(0, 10).map((p) => <div key={p.slug} className="w-[82vw] shrink-0 snap-start sm:w-[22rem]"><WorkoutCard p={p} /></div>)}
       </div>
-    </section>
+    </Reveal>
   );
 }

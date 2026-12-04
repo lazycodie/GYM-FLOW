@@ -1,4 +1,5 @@
 "use client";
+import { AnimatePresence, motion } from "framer-motion";
 import Icon from "@/components/Icon";
 import { useEffect, useMemo, useState } from "react";
 import { storyboard } from "@/lib/steps";
@@ -52,9 +53,10 @@ export default function StepGuide({ steps, frames, name, line = false }: { steps
         <span className="text-sm text-muted">{board.length} steps · tap any picture to enlarge</span>
       </div>
 
-      <ol className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
+      <motion.ol className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4" initial="hidden" whileInView="show"
+        viewport={{ once: true, margin: "0px 0px -10% 0px" }} variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}>
         {board.map((s, i) => (
-          <li key={i}>
+          <motion.li key={i} variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } } }}>
             <button onClick={() => { setAuto(false); setOpen(i); }}
               className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-line bg-panel-2 text-left transition hover:-translate-y-0.5 hover:border-accent">
               <div className={`relative aspect-[4/3] w-full ${imgCls}`}>
@@ -76,13 +78,17 @@ export default function StepGuide({ steps, frames, name, line = false }: { steps
                 {s.detail && <p className="mt-1 line-clamp-2 text-xs text-muted">{s.detail}</p>}
               </div>
             </button>
-          </li>
+          </motion.li>
         ))}
-      </ol>
+      </motion.ol>
 
+      <AnimatePresence>
       {open !== null && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur" onClick={() => setOpen(null)} role="dialog" aria-modal>
-          <div className="w-full max-w-4xl overflow-hidden rounded-3xl border border-line bg-panel" onClick={(e) => e.stopPropagation()}>
+        <motion.div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur" onClick={() => setOpen(null)} role="dialog" aria-modal
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <motion.div className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-line bg-panel" onClick={(e) => e.stopPropagation()}
+            initial={{ opacity: 0, y: 30, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20, scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}>
             <div className="grid md:grid-cols-[1.3fr_1fr]">
               <div className={`relative aspect-[4/3] ${imgCls}`}>
                 {frames.map((f, k) => (
@@ -119,9 +125,10 @@ export default function StepGuide({ steps, frames, name, line = false }: { steps
                 </div>
               </div>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   );
 }

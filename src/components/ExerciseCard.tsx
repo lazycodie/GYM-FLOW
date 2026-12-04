@@ -17,9 +17,9 @@ export default function ExerciseCard({ e, reps }: { e: ExerciseSummary; reps?: s
   return (
     <Link href={`/exercises/${e.id}`} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
       onFocus={() => setHover(true)} onBlur={() => setHover(false)}
-      className="card group overflow-hidden transition hover:-translate-y-0.5 hover:border-accent/60">
+      className="card group block overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5">
       <div className={`relative aspect-[4/3] ${e.art ? "bg-[#d8f2fd]" : "bg-white"} ${line ? "p-3" : ""}`}>
-        <div className="relative h-full w-full">
+        <div className="relative h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.04]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={a} alt={e.name} loading="lazy" className={`absolute inset-0 h-full w-full object-contain`} />
           {b && (
