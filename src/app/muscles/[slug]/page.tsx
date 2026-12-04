@@ -38,7 +38,7 @@ export default async function MusclePage({ params }: { params: Promise<{ slug: s
       <nav className="mb-4 text-sm text-muted"><Link href="/" className="hover:text-fg">Muscles</Link> / <span className="text-fg">{r.title}</span></nav>
       <div className="mb-8 grid items-center gap-6 md:grid-cols-[1fr_auto]">
         <div>
-          <h1 className="font-display text-5xl font-bold uppercase">{r.title} <span className="text-accent">exercises</span></h1>
+          <h1 className="font-display text-5xl font-semibold ">{r.title} <span className="text-accent">exercises</span></h1>
           <p className="mt-3 max-w-2xl text-muted">{r.group.blurb} Filter by equipment and level, hover a card to preview the movement, and open it for the full guide.</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {MUSCLE_GROUPS.map((g) => (

@@ -42,7 +42,7 @@ export function WorkoutCard({ p }: { p: LibraryCard }) {
       className="group flex flex-col overflow-hidden rounded-2xl bg-white text-neutral-900 ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-accent/10">
       <div className="flex items-start justify-between gap-2 px-4 pt-4">
         <div className="min-w-0">
-          <h3 className="truncate font-display text-3xl font-bold uppercase leading-none tracking-tight">{p.name}</h3>
+          <h3 className="truncate font-display text-3xl font-semibold leading-none ">{p.name}</h3>
           <p className="mt-1 truncate text-[11px] font-bold uppercase tracking-widest text-neutral-500">{p.desc.replace(/^A |\.$/g, "")}</p>
         </div>
         {p.featured && <span className="shrink-0 rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">Pick</span>}
@@ -122,7 +122,7 @@ export default function Library({ cards, focuses, kits, types }: { cards: Librar
           <button key={f.key} onClick={() => setFocus(focus === f.key ? null : f.key)} aria-pressed={focus === f.key}
             className={`card min-w-[9.5rem] snap-start p-3 text-left transition hover:border-accent/60 ${focus === f.key ? "border-accent bg-accent/10" : ""}`}>
             <FocusIcon f={f} />
-            <div className="mt-1 font-display text-lg font-bold uppercase leading-tight">{f.label}</div>
+            <div className="mt-1 font-display text-lg font-semibold leading-tight">{f.label}</div>
             <div className="text-xs text-muted">{count(f.key)} workouts</div>
           </button>
         ))}
@@ -192,7 +192,7 @@ function Row({ title, sub, items, onAll }: { title: string; sub?: string; items:
     <section>
       <div className="mb-3 flex items-end justify-between gap-3">
         <div>
-          <h2 className="font-display text-2xl font-bold uppercase">{title} <span className="text-base text-muted">({items.length})</span></h2>
+          <h2 className="font-display text-2xl font-semibold ">{title} <span className="text-base text-muted">({items.length})</span></h2>
           {sub && <p className="text-sm text-muted">{sub}</p>}
         </div>
         {onAll && items.length > 3 && <button onClick={onAll} className="shrink-0 text-sm font-semibold text-accent hover:underline">See all →</button>}

@@ -61,7 +61,7 @@ export default function StepGuide({ steps, frames, name, line = false }: { steps
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={img(s.pose)} alt={`${name} — step ${s.n} (${s.pose === "start" ? "start" : "finish"} position)`} loading="lazy"
                   className="h-full w-full object-contain" />
-                <span className="absolute left-2 top-2 grid h-9 w-9 place-items-center rounded-full bg-black font-display text-lg font-bold text-white shadow">{s.n}</span>
+                <span className="absolute left-2 top-2 grid h-9 w-9 place-items-center rounded-full bg-black font-display text-lg font-semibold text-white shadow">{s.n}</span>
                 <span className={`absolute right-2 top-2 rounded-md px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide ${PHASE_COLOR[s.phase]}`}>{s.phase}</span>
                 {s.cues.length > 0 && (
                   <div className="absolute bottom-2 left-2 flex gap-1">
@@ -90,12 +90,12 @@ export default function StepGuide({ steps, frames, name, line = false }: { steps
                   <img key={f} src={f} alt="" className="absolute inset-0 h-full w-full object-contain transition-opacity duration-500"
                     style={{ opacity: (board[open].pose === "start" ? 0 : Math.min(1, frames.length - 1)) === k ? 1 : 0 }} />
                 ))}
-                <span className="absolute left-3 top-3 grid h-12 w-12 place-items-center rounded-full bg-black font-display text-2xl font-bold text-white">{board[open].n}</span>
+                <span className="absolute left-3 top-3 grid h-12 w-12 place-items-center rounded-full bg-black font-display text-2xl font-semibold text-white">{board[open].n}</span>
                 <span className={`absolute right-3 top-3 rounded-md px-2.5 py-1 text-xs font-bold uppercase ${PHASE_COLOR[board[open].phase]}`}>{board[open].phase}</span>
               </div>
               <div className="flex flex-col p-5">
                 <p className="text-xs uppercase tracking-widest text-muted">Step {board[open].n} of {board.length}</p>
-                <h3 className="mt-1 font-display text-2xl font-bold uppercase leading-tight">{board[open].title}</h3>
+                <h3 className="mt-1 font-display text-2xl font-semibold leading-tight">{board[open].title}</h3>
                 {board[open].detail && <p className="mt-3 leading-relaxed text-muted">{board[open].detail}</p>}
                 <div className="mt-4 flex flex-wrap gap-2">
                   {board[open].cues.map((c) => <span key={c.label} className="chip flex items-center gap-1 text-fg"><Icon name={c.icon} className="h-3.5 w-3.5" />{c.label}</span>)}

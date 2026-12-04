@@ -43,7 +43,7 @@ export default function ExercisePlate({
       </div>
       {!compact && (
         <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-black/10 px-4 py-2 text-xs">
-          <b className="font-display text-sm uppercase tracking-wide">{name}</b>
+          <b className="font-display text-sm ">{name}</b>
           <span className="flex items-center gap-3 text-[#55606b]">
             <span><span className="text-[#e2412b]">■</span> Target</span>
             {secondary.length > 0 && <span><span className="text-[#f4a38f]">■</span> Synergists</span>}

@@ -34,7 +34,7 @@ export default function ExerciseCard({ e, reps }: { e: ExerciseSummary; reps?: s
         <span className="absolute bottom-2 left-2 flex items-center gap-1 rounded-md bg-black/75 py-0.5 pl-0.5 pr-2 text-[11px] text-white">
           <EquipmentIcon name={e.equipment} className="h-5 w-5" />{EQUIPMENT_LABEL[e.equipment] ?? e.equipment}
         </span>
-        {reps && <span className="absolute left-2 top-2 rounded-md bg-black px-2 py-0.5 font-display text-sm font-bold text-white">{reps}</span>}
+        {reps && <span className="absolute left-2 top-2 rounded-md bg-black px-2 py-0.5 font-display text-sm font-semibold text-white">{reps}</span>}
       </div>
       <div className="p-3">
         <h3 className="line-clamp-2 font-semibold leading-snug group-hover:text-accent">{e.name}</h3>

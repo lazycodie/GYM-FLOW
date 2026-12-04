@@ -12,7 +12,7 @@ export default function ProgramsPage() {
     <div>
       <header className="mb-6">
         <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-accent">{cards.length} visual workouts · free</p>
-        <h1 className="font-display text-5xl font-bold uppercase leading-none">Workout <span className="text-accent">library</span></h1>
+        <h1 className="font-display text-5xl font-semibold leading-none">Workout <span className="text-accent">library</span></h1>
         <p className="mt-3 max-w-2xl text-muted">
           Pick a focus, filter by equipment, difficulty and time, then open a workout card to see every move, start it with the timer or print it.
         </p>

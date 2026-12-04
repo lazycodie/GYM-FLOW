@@ -22,7 +22,7 @@ export default function HistoryView() {
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {[["Workouts", history.length], ["This week", weekCount], ["Day streak", `${streak} days`], ["Total volume", `${Math.round(history.reduce((a, h) => a + volume(h), 0)).toLocaleString()} kg`]].map(([k, v]) => (
-          <div key={k as string} className="card p-4"><div className="text-xs text-muted">{k}</div><div className="font-display text-3xl font-bold text-accent">{v}</div></div>
+          <div key={k as string} className="card p-4"><div className="text-xs text-muted">{k}</div><div className="font-display text-3xl font-semibold text-accent">{v}</div></div>
         ))}
       </div>
       <div className="card p-4">

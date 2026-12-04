@@ -48,7 +48,7 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
 
       <header className="mb-5 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl font-bold uppercase leading-none sm:text-5xl">{e.name}</h1>
+          <h1 className="font-display text-4xl font-semibold leading-none sm:text-5xl">{e.name}</h1>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <span className="chip gap-1 py-0.5 pl-0.5 text-fg"><EquipmentIcon name={e.equipment ?? "other"} className="h-5 w-5" />{EQUIPMENT_LABEL[e.equipment ?? "other"]}</span>
             <span className="chip gap-1 text-fg">
@@ -74,11 +74,11 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
 
         <aside className="space-y-6">
           <section className="card p-4">
-            <h2 className="mb-2 font-display text-xl font-bold uppercase">Muscles worked</h2>
+            <h2 className="mb-2 font-display text-xl font-semibold ">Muscles worked</h2>
             {e.artMuscles?.length ? (
               <div className="grid grid-cols-3 gap-2">
                 {e.artMuscles.slice(0, 6).map((m, i) => (
-                  <figure key={m} className={`overflow-hidden rounded-xl p-1 text-center transition ${i === 0 ? "bg-white ring-2 ring-fuchsia-400 shadow-[0_0_22px_rgba(217,70,239,.65)]" : "bg-white/80 opacity-80"}`}>
+                  <figure key={m} className={`overflow-hidden rounded-xl p-1 text-center transition ${i === 0 ? "bg-white ring-2 ring-accent shadow-[0_0_20px_rgba(255,61,31,.45)]" : "bg-white/80 opacity-80"}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={muscleArtUrl(m)} alt={titleCase(m.replace(/_/g, " "))} loading="lazy" className="aspect-square w-full object-contain" />
                     <figcaption className="pb-1 text-[11px] font-semibold leading-tight text-[#1d242c]">{titleCase(m.replace(/_/g, " "))}</figcaption>
@@ -105,7 +105,7 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
             {[["layers", "Sets", rx.sets], ["hash", "Reps", rx.reps], ["clock", "Rest", rx.rest]].map(([i, k, v]) => (
               <div key={k} className="rounded-xl bg-panel-2 p-3">
                 <Icon name={i} className="mx-auto h-5 w-5 text-muted" />
-                <div className="font-display text-lg font-bold leading-tight text-accent">{v}</div>
+                <div className="font-display text-lg font-semibold leading-tight text-accent">{v}</div>
                 <div className="text-[11px] uppercase tracking-wider text-muted">{k}</div>
               </div>
             ))}
@@ -114,20 +114,20 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
       </div>
 
       <section className="mt-8">
-        <h2 className="mb-1 font-display text-3xl font-bold uppercase">How to do it · <span className="text-accent">step by step</span></h2>
+        <h2 className="mb-1 font-display text-3xl font-semibold ">How to do it · <span className="text-accent">step by step</span></h2>
         <p className="mb-4 text-sm text-muted">Follow the pictures. Each card shows the position for that step.</p>
         <StepGuide steps={e.instructions} frames={stepFrames} name={e.name} line={isLineArt(e)} />
       </section>
 
       <section className="mt-8 grid gap-6 md:grid-cols-2">
         <div className="card p-5">
-          <h2 className="mb-3 font-display text-xl font-bold uppercase"><Icon name="bulb" className="mr-1 inline h-5 w-5 text-accent" /> Tips</h2>
+          <h2 className="mb-3 font-display text-xl font-semibold "><Icon name="bulb" className="mr-1 inline h-5 w-5 text-accent" /> Tips</h2>
           <ul className="space-y-2.5 text-sm">
             {tips.slice(0, 7).map((c) => <li key={c} className="flex gap-2"><span className="text-accent">✓</span><span>{c}</span></li>)}
           </ul>
         </div>
         <div className="card p-5">
-          <h2 className="mb-3 font-display text-xl font-bold uppercase"><Icon name="list" className="mr-1 inline h-5 w-5 text-accent" /> Workouts with this exercise</h2>
+          <h2 className="mb-3 font-display text-xl font-semibold "><Icon name="list" className="mr-1 inline h-5 w-5 text-accent" /> Workouts with this exercise</h2>
           {inPrograms.length ? (
             <div className="flex flex-wrap gap-2">
               {inPrograms.map((p) => <Link key={p.slug} href={`/programs/${p.slug}`} className="btn-ghost">{p.name}</Link>)}
@@ -141,7 +141,7 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
 
       {related.length > 0 && (
         <section className="mt-10">
-          <h2 className="mb-4 font-display text-2xl font-bold uppercase">Recommended alternatives</h2>
+          <h2 className="mb-4 font-display text-2xl font-semibold ">Recommended alternatives</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {related.map((r) => <ExerciseCard key={r.id} e={r} />)}
           </div>

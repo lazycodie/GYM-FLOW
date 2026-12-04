@@ -14,7 +14,7 @@ export default function WorkoutPoster({
   return (
     <article className="poster overflow-hidden rounded-3xl bg-white text-neutral-900 shadow-2xl">
       <header className="px-6 pb-4 pt-8 text-center sm:px-10">
-        <h2 className="font-display text-5xl font-bold uppercase leading-none tracking-tight sm:text-7xl">{title}</h2>
+        <h2 className="font-display text-5xl font-semibold leading-none  sm:text-7xl">{title}</h2>
         <p className="mt-3 text-sm font-bold uppercase tracking-wide">
           GymFlow workout <span className="text-red-600">●</span> {items.length} moves
         </p>
@@ -39,7 +39,7 @@ export default function WorkoutPoster({
                 )}
               </div>
               <p className="mt-2 text-center leading-tight">
-                <span className="font-display text-2xl font-bold">{it.reps}</span>{" "}
+                <span className="font-display text-2xl font-semibold">{it.reps}</span>{" "}
                 <span className="text-sm text-neutral-700 group-hover:text-red-600">{it.name}</span>
               </p>
             </Link>

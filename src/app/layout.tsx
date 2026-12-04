@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Oswald } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const oswald = Oswald({ subsets: ["latin"], variable: "--font-display" });
+const display = Inter_Tight({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display" });
 
 export const metadata: Metadata = {
   title: { default: "GymFlow — Exercise Library & Workout Builder", template: "%s · GymFlow" },
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${oswald.variable} min-h-screen antialiased`}>
+      <body className={`${inter.variable} ${display.variable} min-h-screen antialiased`}>
         <Header />
         <main className="mx-auto max-w-7xl px-4 pb-24 pt-6 sm:px-6">{children}</main>
         <footer className="border-t border-line py-8 text-center text-xs text-muted">

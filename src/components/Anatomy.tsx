@@ -94,11 +94,11 @@ function callouts(primary: string[], secondary: string[], side: "front" | "back"
 
 const COLORS = {
   primary: "var(--hot)",
-  secondary: "#ffb199",
-  hover: "var(--accent)",
-  enabled: "#4a5866",
-  disabled: "#2a333c",
-  outline: "#1d242c",
+  secondary: "#ffb29e",
+  hover: "#ff8a6e",
+  enabled: "#cbc4b8",
+  disabled: "#dfd9ce",
+  outline: "#e9e4dc",
 };
 
 function focusBox(regions: string[]): string {
@@ -163,7 +163,7 @@ export default function Anatomy({
           <defs><clipPath id={`clip-${side}`}><rect x={side === "front" ? 0 : 267} y={0} width={268} height={462} /></clipPath></defs>
         )}
         <g clipPath={single ? `url(#clip-${side})` : undefined}>
-        {B.outline.map((d, i) => <path key={"o" + i} d={d} fill={C.outline} stroke={tone === "light" ? "#9aa3ab" : "#3a4652"} strokeWidth={focus ? 1.5 : 1} />)}
+        {B.outline.map((d, i) => <path key={"o" + i} d={d} fill={C.outline} stroke={tone === "light" ? "#9aa3ab" : "#b3ab9e"} strokeWidth={focus ? 1.5 : 1} />)}
         {B.empty.map((d, i) => <path key={"e" + i} d={d} fill={C.disabled} />)}
         {B.muscles.map(([m, d], i) => (
           <path key={"m" + i} d={d} fill={fill(m)} stroke={tone === "light" ? "#ffffff" : "var(--bg)"} strokeWidth={0.7}

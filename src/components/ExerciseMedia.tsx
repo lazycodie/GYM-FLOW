@@ -36,7 +36,7 @@ export default function ExerciseMedia({ id, name, art, drawing, photos, primary,
               {muscles.slice(0, 5).map((m, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img key={m.src} src={m.src} alt="" title={m.label}
-                  className={`h-14 w-14 rounded-lg bg-white object-contain sm:h-16 sm:w-16 ${i === 0 ? "ring-2 ring-fuchsia-400 shadow-[0_0_18px_rgba(217,70,239,.8)]" : "opacity-60"}`} />
+                  className={`h-14 w-14 rounded-lg bg-white object-contain sm:h-16 sm:w-16 ${i === 0 ? "ring-2 ring-accent shadow-[0_0_16px_rgba(255,61,31,.6)]" : "opacity-60"}`} />
               ))}
             </div>
           )}

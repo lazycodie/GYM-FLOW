@@ -45,7 +45,7 @@ export default function Player() {
     return (
       <div className="card mx-auto max-w-lg p-10 text-center">
         <Icon name="clock" className="mx-auto mb-3 h-12 w-12 text-accent" />
-        <h1 className="mb-2 font-display text-3xl font-bold uppercase">No active workout</h1>
+        <h1 className="mb-2 font-display text-3xl font-semibold ">No active workout</h1>
         <p className="mb-6 text-muted">Build one or pick a ready-made program to get started.</p>
         <div className="flex justify-center gap-3"><Link href="/generator" className="btn-primary">Workout builder</Link><Link href="/programs" className="btn-ghost">Programs</Link></div>
       </div>
@@ -85,7 +85,7 @@ export default function Player() {
       <div className="mb-5 flex flex-wrap items-center gap-4">
         <div className="flex-1">
           <p className="text-xs uppercase tracking-widest text-muted">In progress</p>
-          <h1 className="font-display text-3xl font-bold uppercase">{active.name}</h1>
+          <h1 className="font-display text-3xl font-semibold ">{active.name}</h1>
         </div>
         <div className="font-display text-3xl tabular-nums text-accent">{fmt(elapsed)}</div>
         <button className="btn-primary" onClick={finish}>✓ Finish</button>
@@ -107,7 +107,7 @@ export default function Player() {
 
           <div className="card p-4">
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="font-display text-lg font-bold uppercase">Sets · target {item.reps}</h3>
+              <h3 className="font-display text-lg font-semibold ">Sets · target {item.reps}</h3>
               <span className="text-sm text-muted">Rest {item.restSec}s</span>
             </div>
             <div className="space-y-2">
