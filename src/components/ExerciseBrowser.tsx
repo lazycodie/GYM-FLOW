@@ -97,7 +97,7 @@ export default function ExerciseBrowser({
           })}
           <button onClick={() => setDrawnOnly(!drawnOnly)} aria-pressed={drawnOnly}
             className={`shrink-0 rounded-full border px-3 py-1 text-xs ${drawnOnly ? "border-accent bg-accent text-accent-ink" : "border-line text-muted hover:text-fg"}`}>
-            ✏️ Illustrated
+            Illustrated
           </button>
           <button onClick={() => setVideoOnly(!videoOnly)}
             className={`shrink-0 rounded-full border px-3 py-1 text-xs ${videoOnly ? "border-hot bg-hot text-black" : "border-line text-muted hover:text-fg"}`}>

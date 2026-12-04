@@ -7,6 +7,7 @@ import { EQUIPMENT, LEVELS, MUSCLE_GROUPS } from "@/lib/meta";
 import { GOALS, generate, swap, type Goal } from "@/lib/plan";
 import { useActiveWorkout, useDraft, useStored } from "@/lib/storage";
 import Anatomy, { REGION_TO_MUSCLES } from "@/components/Anatomy";
+import Icon from "@/components/Icon";
 import EquipmentIcon, { EQUIPMENT_LABEL } from "@/components/EquipmentIcon";
 
 const PRESETS: { label: string; icon: string; equip: string[] }[] = [
@@ -16,7 +17,7 @@ const PRESETS: { label: string; icon: string; equip: string[] }[] = [
   { label: "Full gym", icon: "machine", equip: [] },
 ];
 
-const GOAL_ICON: Record<Goal, string> = { strength: "🏋️", muscle: "💪", endurance: "🔥", mobility: "🧘" };
+const GOAL_ICON: Record<Goal, string> = { strength: "dumbbell", muscle: "muscle", endurance: "flame", mobility: "lotus" };
 const STEPS = ["Equipment", "Muscles", "Workout"];
 
 export default function Builder({ all }: { all: ExerciseSummary[] }) {
@@ -176,7 +177,7 @@ export default function Builder({ all }: { all: ExerciseSummary[] }) {
             {(Object.keys(GOALS) as Goal[]).map((g) => (
               <button key={g} aria-pressed={goal === g} onClick={() => { setGoal(g); setPlan(generate(all, muscles, equip, level, g, count)); }}
                 className={`rounded-2xl border-2 p-3 text-left transition ${goal === g ? "border-accent bg-accent/10" : "border-line bg-panel hover:border-muted"}`}>
-                <div className="text-2xl">{GOAL_ICON[g]}</div>
+                <Icon name={GOAL_ICON[g]} className="h-7 w-7 text-accent" />
                 <div className="font-semibold">{GOALS[g].label}</div>
                 <div className="text-xs text-muted">{GOALS[g].sets} × {GOALS[g].reps}</div>
               </button>
@@ -202,7 +203,7 @@ export default function Builder({ all }: { all: ExerciseSummary[] }) {
             <>
               <div className="mb-3 flex items-center justify-between text-sm text-muted">
                 <span>{plan.length} exercises · {plan.reduce((a, b) => a + b.sets, 0)} sets · ~{estMin} min</span>
-                <button className="hover:text-fg" onClick={() => setPoster(!poster)}>{poster ? "☰ List view" : "🖼 Poster view"}</button>
+                <button className="hover:text-fg" onClick={() => setPoster(!poster)}>{poster ? "List view" : "Poster view"}</button>
               </div>
               {poster ? (
                 <div className="grid grid-cols-2 gap-4 rounded-3xl bg-white p-5 text-neutral-900 sm:grid-cols-3">

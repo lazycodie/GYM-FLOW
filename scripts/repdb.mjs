@@ -67,7 +67,8 @@ function jaccard(a, b) {
 const MANUAL = {
   Barbell_Full_Squat: "squat", Barbell_Squat: "squat", Side_Lateral_Raise: "lateral-raise", "Dips_-_Triceps_Version": "dips",
   Triceps_Pushdown: "tricep-pushdown", Pushups: "push-up", Pullups: "pull-up", "Barbell_Bench_Press_-_Medium_Grip": "bench-press",
-  Plank: "plank", Barbell_Deadlift: "deadlift", Hammer_Curls: "hammer-curl",
+  Plank: "plank", Barbell_Deadlift: "deadlift", Hammer_Curls: "hammer-curl", "Wide-Grip_Lat_Pulldown": "lat-pulldown",
+  Front_Barbell_Squat: "front-squat", Butt_Lift_Bridge: "glute-bridge", "One-Arm_Dumbbell_Row": "single-arm-db-row",
 };
 /** Words that change the movement: a match must agree on all of them. */
 const KEY = new Set(["front", "back", "overhead", "incline", "decline", "seated", "standing", "lying", "one", "single", "arm", "leg",

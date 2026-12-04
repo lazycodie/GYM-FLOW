@@ -46,7 +46,7 @@ export default async function MusclePage({ params }: { params: Promise<{ slug: s
                 className={`rounded-full border px-3 py-1 text-xs ${g.slug === r.group.slug ? "border-accent text-accent" : "border-line text-muted hover:text-fg"}`}>{g.name}</Link>
             ))}
           </div>
-          <Link href={`/generator?muscles=${encodeURIComponent(focus.join(","))}`} className="btn-primary mt-5">⚡ Generate a {r.title.toLowerCase()} workout</Link>
+          <Link href={`/generator?muscles=${encodeURIComponent(focus.join(","))}`} className="btn-primary mt-5">Generate a {r.title.toLowerCase()} workout</Link>
         </div>
         <div className="card hidden h-56 w-72 p-3 md:block"><Anatomy primary={focus} /></div>
       </div>

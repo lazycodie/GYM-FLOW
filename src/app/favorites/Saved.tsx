@@ -14,7 +14,7 @@ export default function Saved({ all }: { all: ExerciseSummary[] }) {
     return <p className="card p-10 text-center text-muted">Tap ♡ on any exercise to save it here. <Link href="/exercises" className="text-accent underline">Browse the library</Link></p>;
   return (
     <>
-      <Link href="/generator" onClick={() => setDraft(list.map((e) => toPlanItem(e)))} className="btn-primary mb-5">⚡ Turn saved into a workout</Link>
+      <Link href="/generator" onClick={() => setDraft(list.map((e) => toPlanItem(e)))} className="btn-primary mb-5">Turn saved into a workout</Link>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
         {list.map((e) => <ExerciseCard key={e.id} e={e} />)}
       </div>

@@ -6,13 +6,13 @@ export interface VisualStep { n: number; pose: Pose; title: string; detail: stri
 
 function cues(t: string): Cue[] {
   const c: Cue[] = [];
-  if (/\b(exhale|breathe out)\b/i.test(t)) c.push({ icon: "💨", label: "Exhale" });
-  if (/\b(inhale|breathe in)\b/i.test(t)) c.push({ icon: "🫁", label: "Inhale" });
-  if (/\b(hold|pause|second|seconds|count)\b/i.test(t)) c.push({ icon: "⏱", label: "Hold" });
-  if (/\b(slow|slowly|control|controlled)\b/i.test(t)) c.push({ icon: "🐢", label: "Slow" });
-  if (/\b(repeat|repetitions|reps)\b/i.test(t)) c.push({ icon: "🔁", label: "Repeat" });
-  if (/\b(back straight|flat back|neutral|keep your back|don't|do not|avoid|never)\b/i.test(t)) c.push({ icon: "⚠️", label: "Form" });
-  if (/\b(squeeze|contract|peak)\b/i.test(t)) c.push({ icon: "💪", label: "Squeeze" });
+  if (/\b(exhale|breathe out)\b/i.test(t)) c.push({ icon: "wind", label: "Exhale" });
+  if (/\b(inhale|breathe in)\b/i.test(t)) c.push({ icon: "lungs", label: "Inhale" });
+  if (/\b(hold|pause|second|seconds|count)\b/i.test(t)) c.push({ icon: "clock", label: "Hold" });
+  if (/\b(slow|slowly|control|controlled)\b/i.test(t)) c.push({ icon: "turtle", label: "Slow" });
+  if (/\b(repeat|repetitions|reps)\b/i.test(t)) c.push({ icon: "repeat", label: "Repeat" });
+  if (/\b(back straight|flat back|neutral|keep your back|don't|do not|avoid|never)\b/i.test(t)) c.push({ icon: "alert", label: "Form" });
+  if (/\b(squeeze|contract|peak)\b/i.test(t)) c.push({ icon: "muscle", label: "Squeeze" });
   return c;
 }
 

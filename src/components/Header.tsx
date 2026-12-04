@@ -5,9 +5,10 @@ import { useState } from "react";
 
 const NAV = [
   { href: "/", label: "Muscles" },
-  { href: "/exercises", label: "Library" },
-  { href: "/generator", label: "Workout Builder" },
-  { href: "/programs", label: "Programs" },
+  { href: "/exercises", label: "Exercises" },
+  { href: "/programs", label: "Workouts" },
+  { href: "/generator", label: "Builder" },
+  { href: "/handbook", label: "Handbook" },
   { href: "/favorites", label: "Saved" },
   { href: "/history", label: "Log" },
 ];

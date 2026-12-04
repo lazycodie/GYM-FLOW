@@ -1,4 +1,5 @@
 "use client";
+import Icon from "@/components/Icon";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -43,7 +44,7 @@ export default function Player() {
   if (!active || active.items.length === 0)
     return (
       <div className="card mx-auto max-w-lg p-10 text-center">
-        <p className="mb-2 text-5xl">⏱️</p>
+        <Icon name="clock" className="mx-auto mb-3 h-12 w-12 text-accent" />
         <h1 className="mb-2 font-display text-3xl font-bold uppercase">No active workout</h1>
         <p className="mb-6 text-muted">Build one or pick a ready-made program to get started.</p>
         <div className="flex justify-center gap-3"><Link href="/generator" className="btn-primary">Workout builder</Link><Link href="/programs" className="btn-ghost">Programs</Link></div>

@@ -16,7 +16,7 @@ export default function WorkoutPoster({
       <header className="px-6 pb-4 pt-8 text-center sm:px-10">
         <h2 className="font-display text-5xl font-bold uppercase leading-none tracking-tight sm:text-7xl">{title}</h2>
         <p className="mt-3 text-sm font-bold uppercase tracking-wide">
-          GymFlow workout <span className="text-red-600">● gymflow</span>
+          GymFlow workout <span className="text-red-600">●</span> {items.length} moves
         </p>
         <p className="mt-1 text-sm font-bold uppercase tracking-wide text-neutral-700">
           Level I <span className="text-neutral-900">{Math.max(1, sets - 1)} sets</span> · Level II <span className="text-neutral-900">{sets} sets</span> · Level III <span className="text-neutral-900">{sets + 1} sets</span>
@@ -31,11 +31,11 @@ export default function WorkoutPoster({
             <Link href={`/exercises/${it.id}`} className="block">
               <div className={`relative aspect-square overflow-hidden rounded-xl ${it.line ? "" : "border border-neutral-200"}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={it.frames[0]} alt={it.name} loading="lazy" className={`absolute inset-0 h-full w-full ${it.line ? "object-contain p-1" : "object-cover grayscale contrast-125"}`} />
+                <img src={it.frames[0]} alt={it.name} loading="lazy" className={`absolute inset-0 h-full w-full ${it.line ? "object-contain p-1" : it.frames[0]?.includes("exercise-dataset") ? "bg-[#d8f2fd] object-contain" : "object-cover grayscale contrast-125"}`} />
                 {it.frames[1] && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={it.frames[1]} alt="" aria-hidden loading="lazy"
-                    className={`absolute inset-0 h-full w-full opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${it.line ? "object-contain p-1" : "object-cover grayscale contrast-125"}`} />
+                    className={`absolute inset-0 h-full w-full opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${it.line ? "object-contain p-1" : it.frames[0]?.includes("exercise-dataset") ? "bg-[#d8f2fd] object-contain" : "object-cover grayscale contrast-125"}`} />
                 )}
               </div>
               <p className="mt-2 text-center leading-tight">

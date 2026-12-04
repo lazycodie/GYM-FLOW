@@ -10,6 +10,7 @@ export default function MotionPlayer({ images, name, compact = false, line = fal
   const [playing, setPlaying] = useState(true);
   const [tempo, setTempo] = useState(1.2); // seconds per phase
   const [view, setView] = useState<"animate" | "split">("animate");
+  const bg = images[0]?.includes("exercise-dataset") ? "bg-[#d8f2fd]" : "bg-white";
 
   useEffect(() => {
     if (!playing || images.length < 2 || view === "split") return;
@@ -22,7 +23,7 @@ export default function MotionPlayer({ images, name, compact = false, line = fal
       <div>
         <div className="grid grid-cols-2 gap-2">
           {images.map((src, i) => (
-            <figure key={src} className={`relative overflow-hidden rounded-xl bg-white ${line ? "p-3" : ""}`}>
+            <figure key={src} className={`relative overflow-hidden rounded-xl ${bg} ${line ? "p-3" : ""}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={src} alt={`${name} — ${i === 0 ? "start" : "end"} position`} className="aspect-[3/2] w-full object-contain" />
               <figcaption className="absolute left-2 top-2 rounded bg-black/70 px-2 py-0.5 text-xs">{i === 0 ? "1 · Start" : "2 · Finish"}</figcaption>
@@ -36,7 +37,7 @@ export default function MotionPlayer({ images, name, compact = false, line = fal
 
   return (
     <div>
-      <div className={`relative overflow-hidden bg-white ${line ? "p-3" : ""} ${compact ? "rounded-xl" : "rounded-2xl"}`}>
+      <div className={`relative overflow-hidden ${bg} ${line ? "p-3" : ""} ${compact ? "rounded-xl" : "rounded-2xl"}`}>
         {images.map((src, i) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img key={src} src={src} alt={`${name} — ${i === 0 ? "start" : "end"} position`}

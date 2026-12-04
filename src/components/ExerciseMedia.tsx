@@ -5,15 +5,18 @@ import ExercisePlate from "./ExercisePlate";
 import VideoPanel from "./VideoPanel";
 import { CURATED_VIDEOS } from "@/data/videos";
 
-type Tab = "guide" | "drawing" | "photo" | "video";
+type Tab = "motion" | "guide" | "drawing" | "photo" | "video";
 
 /** SmartWorkout-style media hero: animated line drawing, photo demo and video in one place. */
 export default function ExerciseMedia({ id, name, art, drawing, photos, primary, secondary }: { id: string; name: string; art: string[]; drawing: string[]; photos: string[]; primary: string[]; secondary: string[] }) {
+  // Looping start ↔ finish animation from the best pictures available (colour art → line art → photos).
+  const motion = art.length > 1 ? art : drawing.length > 1 ? drawing : photos;
   const tabs: { key: Tab; label: string }[] = [
-    { key: "guide" as Tab, label: "🎯 Guide" },
-    ...(drawing.length ? [{ key: "drawing" as Tab, label: "✏️ Animation" }] : []),
-    ...(photos.length ? [{ key: "photo" as Tab, label: "📷 Photo" }] : []),
-    { key: "video", label: CURATED_VIDEOS[id] ? "▶ Video" : "▶ Video (add)" },
+    ...(motion.length > 1 ? [{ key: "motion" as Tab, label: "Animation" }] : []),
+    { key: "guide" as Tab, label: "Muscle guide" },
+    ...(drawing.length && art.length ? [{ key: "drawing" as Tab, label: "Line art" }] : []),
+    ...(photos.length ? [{ key: "photo" as Tab, label: "Photo" }] : []),
+    { key: "video", label: CURATED_VIDEOS[id] ? "Video" : "Video (add)" },
   ];
   const [tab, setTab] = useState<Tab>(tabs[0].key);
   return (
@@ -26,6 +29,7 @@ export default function ExerciseMedia({ id, name, art, drawing, photos, primary,
           </button>
         ))}
       </div>
+      {tab === "motion" && <MotionPlayer key="m" images={motion} name={name} line={!art.length && drawing.length > 1} />}
       {tab === "guide" && (
         <ExercisePlate name={name} frames={art.length ? art : drawing.length ? drawing : photos} line={!art.length && drawing.length > 0}
           primary={primary} secondary={secondary} />

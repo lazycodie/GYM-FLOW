@@ -1,4 +1,5 @@
 "use client";
+import Icon from "@/components/Icon";
 import { useEffect, useMemo, useState } from "react";
 import { storyboard } from "@/lib/steps";
 
@@ -65,7 +66,7 @@ export default function StepGuide({ steps, frames, name, line = false }: { steps
                 {s.cues.length > 0 && (
                   <div className="absolute bottom-2 left-2 flex gap-1">
                     {s.cues.slice(0, 3).map((c) => (
-                      <span key={c.label} title={c.label} className="rounded-md bg-black/80 px-1.5 py-0.5 text-xs text-white">{c.icon} {c.label}</span>
+                      <span key={c.label} title={c.label} className="flex items-center gap-1 rounded-md bg-black/80 px-1.5 py-0.5 text-xs text-white"><Icon name={c.icon} className="h-3.5 w-3.5" />{c.label}</span>
                     ))}
                   </div>
                 )}
@@ -97,7 +98,7 @@ export default function StepGuide({ steps, frames, name, line = false }: { steps
                 <h3 className="mt-1 font-display text-2xl font-bold uppercase leading-tight">{board[open].title}</h3>
                 {board[open].detail && <p className="mt-3 leading-relaxed text-muted">{board[open].detail}</p>}
                 <div className="mt-4 flex flex-wrap gap-2">
-                  {board[open].cues.map((c) => <span key={c.label} className="chip text-fg">{c.icon} {c.label}</span>)}
+                  {board[open].cues.map((c) => <span key={c.label} className="chip flex items-center gap-1 text-fg"><Icon name={c.icon} className="h-3.5 w-3.5" />{c.label}</span>)}
                 </div>
                 <div className="mt-auto pt-6">
                   <div className="mb-3 flex gap-1.5">
@@ -111,7 +112,7 @@ export default function StepGuide({ steps, frames, name, line = false }: { steps
                     <button className="btn-ghost" onClick={() => setAuto(!auto)}>{auto ? "⏸ Pause" : "▶ Auto"}</button>
                     <button className="btn-ghost" disabled={open === board.length - 1} onClick={() => { setAuto(false); setOpen(open + 1); }}>→</button>
                     <label className="flex items-center gap-1.5 text-sm text-muted">
-                      <input type="checkbox" checked={voice} onChange={(e) => setVoice(e.target.checked)} className="accent-[var(--accent)]" /> 🔊 Voice
+                      <input type="checkbox" checked={voice} onChange={(e) => setVoice(e.target.checked)} className="accent-[var(--accent)]" /> <Icon name="volume" /> Voice
                     </label>
                     <button className="btn-ghost ml-auto" onClick={() => setOpen(null)}>✕</button>
                   </div>

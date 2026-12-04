@@ -1,3 +1,4 @@
+import Icon from "@/components/Icon";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -8,7 +9,7 @@ import FavoriteButton from "@/components/FavoriteButton";
 import StepGuide from "@/components/StepGuide";
 import AddToWorkout from "@/components/AddToWorkout";
 import EquipmentIcon, { EQUIPMENT_LABEL } from "@/components/EquipmentIcon";
-import { PROGRAMS } from "@/lib/programs";
+import { programsWith } from "@/lib/programData";
 import {
   artUrl, coachingCues, drawingFrames, isLineArt, muscleArtUrl, titleCase, exercises, frames, getExercise, groupForMuscle, imageUrl, muscleSlug, prescription, relatedExercises, summarize,
 } from "@/lib/exercises";
@@ -35,7 +36,7 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
   const drawing = drawingFrames(e);
   const photos = e.images.map(imageUrl);
   const stepFrames = frames(e);
-  const inPrograms = PROGRAMS.filter((p) => p.items.some((i) => i.id === e.id));
+  const inPrograms = programsWith(e.id).slice(0, 6);
 
   return (
     <article>
@@ -100,9 +101,9 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
             </div>
           </section>
           <section className="card grid grid-cols-3 gap-2 p-4 text-center">
-            {[["🔁", "Sets", rx.sets], ["🔢", "Reps", rx.reps], ["⏱", "Rest", rx.rest]].map(([i, k, v]) => (
+            {[["layers", "Sets", rx.sets], ["hash", "Reps", rx.reps], ["clock", "Rest", rx.rest]].map(([i, k, v]) => (
               <div key={k} className="rounded-xl bg-panel-2 p-3">
-                <div className="text-xl">{i}</div>
+                <Icon name={i} className="mx-auto h-5 w-5 text-muted" />
                 <div className="font-display text-lg font-bold leading-tight text-accent">{v}</div>
                 <div className="text-[11px] uppercase tracking-wider text-muted">{k}</div>
               </div>
@@ -119,21 +120,21 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
 
       <section className="mt-8 grid gap-6 md:grid-cols-2">
         <div className="card p-5">
-          <h2 className="mb-3 font-display text-xl font-bold uppercase">💡 Tips</h2>
+          <h2 className="mb-3 font-display text-xl font-bold uppercase"><Icon name="bulb" className="mr-1 inline h-5 w-5 text-accent" /> Tips</h2>
           <ul className="space-y-2.5 text-sm">
             {tips.slice(0, 7).map((c) => <li key={c} className="flex gap-2"><span className="text-accent">✓</span><span>{c}</span></li>)}
           </ul>
         </div>
         <div className="card p-5">
-          <h2 className="mb-3 font-display text-xl font-bold uppercase">📋 Workouts with this exercise</h2>
+          <h2 className="mb-3 font-display text-xl font-bold uppercase"><Icon name="list" className="mr-1 inline h-5 w-5 text-accent" /> Workouts with this exercise</h2>
           {inPrograms.length ? (
             <div className="flex flex-wrap gap-2">
-              {inPrograms.map((p) => <Link key={p.slug} href={`/programs/${p.slug}`} className="btn-ghost">{p.emoji} {p.name}</Link>)}
+              {inPrograms.map((p) => <Link key={p.slug} href={`/programs/${p.slug}`} className="btn-ghost">{p.name}</Link>)}
             </div>
           ) : (
             <p className="text-sm text-muted">Not in a ready-made workout yet. Add it to yours with <b className="text-fg">+ Add to workout</b>.</p>
           )}
-          <Link href={`/generator?muscles=${encodeURIComponent(e.primaryMuscles.join(","))}`} className="btn-primary mt-4">⚡ Build a {e.primaryMuscles[0]} workout</Link>
+          <Link href={`/generator?muscles=${encodeURIComponent(e.primaryMuscles.join(","))}`} className="btn-primary mt-4">Build a {e.primaryMuscles[0]} workout</Link>
         </div>
       </section>
 

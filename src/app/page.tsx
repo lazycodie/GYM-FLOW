@@ -5,6 +5,7 @@ import HomeBodyMap from "@/components/HomeBodyMap";
 import EquipmentIcon from "@/components/EquipmentIcon";
 import { CURATED_VIDEOS } from "@/data/videos";
 import { allPrograms } from "@/lib/programData";
+import { LEVELS_GUIDE } from "@/lib/handbook";
 import { ALL_MUSCLES, MUSCLE_GROUPS, exercises, exercisesForGroup, getExercise, summarize } from "@/lib/exercises";
 
 export default function Home() {
@@ -22,11 +23,11 @@ export default function Home() {
             Tap a muscle.<br /><span className="text-accent">See how to train it.</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted">
-            Every exercise shown in pictures: animated drawings, step-by-step picture cards, and video, plus visual workout cards you can start or print.
+            Your training handbook: illustrated how-tos for every exercise, ready-made workouts for every level, and a timer to log your sets.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/generator" className="btn-primary px-6 py-3 text-base">⚡ Build my workout</Link>
-            <Link href="/programs" className="btn-ghost px-6 py-3 text-base">🖼 Visual workouts</Link>
+            <Link href="/generator" className="btn-primary px-6 py-3 text-base">Build my workout</Link>
+            <Link href="/programs" className="btn-ghost px-6 py-3 text-base">Browse workouts</Link>
           </div>
           <div className="mt-8 flex flex-wrap gap-2">
             {["body only", "dumbbell", "barbell", "kettlebells", "cable", "machine", "bands"].map((x) => (
@@ -36,6 +37,29 @@ export default function Home() {
         </div>
         <div className="card p-4 sm:p-6">
           <HomeBodyMap counts={counts} />
+        </div>
+      </section>
+
+      <section>
+        <div className="mb-5 flex items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-accent">Start here</p>
+            <h2 className="font-display text-3xl font-bold uppercase">Train at your level</h2>
+          </div>
+          <Link href="/handbook" className="shrink-0 text-sm font-semibold text-accent hover:underline">Open the handbook →</Link>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {LEVELS_GUIDE.map((l) => (
+            <Link key={l.key} href={`/handbook#${l.key}`} className="card group p-5 transition hover:-translate-y-0.5 hover:border-accent/60">
+              <span className="inline-flex items-end gap-0.5">
+                {[1, 2, 3].map((i) => <span key={i} style={{ height: 6 + i * 4 }} className={`w-2 rounded-sm ${i <= l.difficulty ? "bg-accent" : "bg-line"}`} />)}
+              </span>
+              <h3 className="mt-3 font-display text-2xl font-bold uppercase group-hover:text-accent">{l.title}</h3>
+              <p className="text-sm font-semibold">{l.tagline}</p>
+              <p className="mt-2 text-sm text-muted">{l.experience}</p>
+              <p className="mt-3 text-xs text-muted">{l.dose.map((d) => d.value).slice(1, 3).join(" · ")}</p>
+            </Link>
+          ))}
         </div>
       </section>
 
