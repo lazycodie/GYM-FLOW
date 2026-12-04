@@ -39,3 +39,11 @@ npm run build && npm start
 - Exercises, instructions and images come from [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (Unlicense, public domain). Images are served via the jsDelivr CDN.
 - Curated videos are listed in `src/data/videos.ts` (exercise id → YouTube ID) and embedded with `youtube-nocookie.com`. Add more entries there.
 - Programs are defined in `src/lib/programs.ts`.
+
+## Colour illustrations (RepDB)
+
+708 exercises use full-colour start/peak illustrations and grey-anatomy muscle close-ups from the
+[RepDB free tier](https://github.com/sergei-argutin/exercise-dataset) ("Exercise data by RepDB (repdb.co)").
+Its licence allows in-app use with attribution but **not** redistributing the dataset, so it is never committed:
+`scripts/repdb.mjs` runs before `dev`/`build`, downloads the pinned dataset, matches it to the existing catalogue
+(177 matches) and adds the rest (531 new exercises) into the gitignored `src/data/repdb.json`. Images load from jsDelivr.

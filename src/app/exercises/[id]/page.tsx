@@ -10,7 +10,7 @@ import AddToWorkout from "@/components/AddToWorkout";
 import EquipmentIcon, { EQUIPMENT_LABEL } from "@/components/EquipmentIcon";
 import { PROGRAMS } from "@/lib/programs";
 import {
-  coachingCues, drawingFrames, exercises, frames, getExercise, groupForMuscle, imageUrl, muscleSlug, prescription, relatedExercises, summarize,
+  artUrl, coachingCues, drawingFrames, isLineArt, muscleArtUrl, titleCase, exercises, frames, getExercise, groupForMuscle, imageUrl, muscleSlug, prescription, relatedExercises, summarize,
 } from "@/lib/exercises";
 
 export function generateStaticParams() {
@@ -61,19 +61,31 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
         </div>
         <div className="flex gap-2">
           <FavoriteButton id={e.id} />
-          <AddToWorkout id={e.id} name={e.name} images={e.images} illus={e.illus} illusFlip={e.illusFlip} category={e.category} mechanic={e.mechanic} />
+          <AddToWorkout id={e.id} name={e.name} images={e.images} illus={e.illus} illusFlip={e.illusFlip} art={e.art} category={e.category} mechanic={e.mechanic} />
         </div>
       </header>
 
       <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
         <section className="card p-4">
-          <ExerciseMedia id={e.id} name={e.name} drawing={drawing} photos={photos} primary={e.primaryMuscles} secondary={e.secondaryMuscles} />
+          <ExerciseMedia id={e.id} name={e.name} art={(e.art ?? []).map(artUrl)} drawing={drawing} photos={photos} primary={e.primaryMuscles} secondary={e.secondaryMuscles} />
         </section>
 
         <aside className="space-y-6">
           <section className="card p-4">
             <h2 className="mb-2 font-display text-xl font-bold uppercase">Muscles worked</h2>
-            <Anatomy primary={e.primaryMuscles} secondary={e.secondaryMuscles} className="mx-auto max-w-sm" />
+            {e.artMuscles?.length ? (
+              <div className="grid grid-cols-3 gap-2">
+                {e.artMuscles.slice(0, 6).map((m, i) => (
+                  <figure key={m} className={`overflow-hidden rounded-xl bg-white p-1 text-center ${i === 0 ? "ring-2 ring-hot" : ""}`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={muscleArtUrl(m)} alt={titleCase(m.replace(/_/g, " "))} loading="lazy" className="aspect-square w-full object-contain" />
+                    <figcaption className="pb-1 text-[11px] font-semibold leading-tight text-[#1d242c]">{titleCase(m.replace(/_/g, " "))}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : (
+              <Anatomy primary={e.primaryMuscles} secondary={e.secondaryMuscles} className="mx-auto max-w-sm" />
+            )}
             <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
               <div>
                 <div className="mb-1 text-xs uppercase tracking-wider text-muted"><span className="text-hot">■</span> Primary</div>
@@ -102,7 +114,7 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
       <section className="mt-8">
         <h2 className="mb-1 font-display text-3xl font-bold uppercase">How to do it · <span className="text-accent">step by step</span></h2>
         <p className="mb-4 text-sm text-muted">Follow the pictures. Each card shows the position for that step.</p>
-        <StepGuide steps={e.instructions} frames={stepFrames} name={e.name} line={!!e.illus} />
+        <StepGuide steps={e.instructions} frames={stepFrames} name={e.name} line={isLineArt(e)} />
       </section>
 
       <section className="mt-8 grid gap-6 md:grid-cols-2">

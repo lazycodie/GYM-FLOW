@@ -9,8 +9,8 @@ import { ALL_MUSCLES, MUSCLE_GROUPS, exercises, exercisesForGroup, getExercise, 
 
 export default function Home() {
   const counts = Object.fromEntries(ALL_MUSCLES.map((m) => [m, exercises.filter((e) => e.primaryMuscles.includes(m)).length]));
-  const illustrated = exercises.filter((e) => e.illus).length;
-  const featured = Object.keys(CURATED_VIDEOS).map(getExercise).filter((e) => e?.illus).slice(0, 10).map((e) => summarize(e!));
+  const illustrated = exercises.filter((e) => e.illus || e.art).length;
+  const featured = Object.keys(CURATED_VIDEOS).map(getExercise).filter((e) => e?.art || e?.illus).slice(0, 10).map((e) => summarize(e!));
   const programs = allPrograms().slice(0, 3);
 
   return (

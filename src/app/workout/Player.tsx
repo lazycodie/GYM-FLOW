@@ -101,7 +101,7 @@ export default function Player() {
               <h2 className="text-xl font-semibold">{idx + 1}. {item.name}</h2>
               <Link href={`/exercises/${item.id}`} target="_blank" className="shrink-0 text-sm text-accent">How-to & video ↗</Link>
             </div>
-            <MotionPlayer key={item.id} images={item.frames} name={item.name} line={item.frames[0]?.includes("everkinetic")} />
+            <MotionPlayer key={item.id} images={item.frames} name={item.name} line={!!item.frames[0]?.includes("everkinetic")} />
           </div>
 
           <div className="card p-4">

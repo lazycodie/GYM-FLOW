@@ -1,6 +1,7 @@
 import "server-only";
 import raw from "@/data/exercises.json";
 import illustrations from "@/data/illustrations.json";
+import repdb from "@/data/repdb.json";
 import type { Exercise, ExerciseSummary, MuscleGroup } from "./meta";
 import { frames } from "./meta";
 import { startStateOf } from "./steps";
@@ -8,11 +9,22 @@ export { frames };
 export * from "./meta";
 
 const ill = illustrations as { matches: Record<string, string>; extra: Exercise[] };
+/** Generated at build time by scripts/repdb.mjs (not committed – see the RepDB licence). */
+const rep = repdb as unknown as {
+  matches: Record<string, string>;
+  art: Record<string, { pics: string[]; muscles: string[] }>;
+  extra: (Omit<Exercise, "art"> & { art: string })[];
+};
+const withArt = (e: Exercise, rid?: string): Exercise => {
+  const a = rid ? rep.art[rid] : undefined;
+  return a ? { ...e, art: a.pics, artMuscles: a.muscles } : e;
+};
 
 export const exercises: Exercise[] = [
-  ...(raw as Exercise[]).map((e) => (ill.matches[e.id] ? { ...e, illus: ill.matches[e.id] } : e)),
-  ...ill.extra,
-].filter((e) => (e.images.length > 0 || e.illus) && e.instructions.length > 0)
+  ...[...(raw as Exercise[]).map((e) => (ill.matches[e.id] ? { ...e, illus: ill.matches[e.id] } : e)), ...ill.extra]
+    .map((e) => withArt(e, rep.matches[e.id])),
+  ...rep.extra.map(({ art, ...e }) => withArt(e as Exercise, art)),
+].filter((e) => (e.images.length > 0 || e.illus || e.art) && e.instructions.length > 0)
   // Drawings are [stretched, contracted]; flip them when the move starts contracted (squat, bench press…).
   .map((e) => (e.illus && startStateOf(e.instructions) === "contract" ? { ...e, illusFlip: true } : e));
 
@@ -36,6 +48,7 @@ export function summarize(e: Exercise): ExerciseSummary {
     images: e.images,
     ...(e.illus ? { illus: e.illus } : {}),
     ...(e.illusFlip ? { illusFlip: true } : {}),
+    ...(e.art ? { art: e.art } : {}),
   };
 }
 
@@ -57,7 +70,7 @@ export function relatedExercises(e: Exercise, n = 8) {
       x,
       score:
         (x.equipment === e.equipment ? 2 : 0) +
-        (x.illus ? 2 : 0) +
+        (x.art ? 3 : x.illus ? 2 : 0) +
         (x.mechanic === e.mechanic ? 1 : 0) +
         (x.level === e.level ? 1 : 0),
     }))

@@ -29,7 +29,7 @@ export default function ExerciseBrowser({
       if (level !== "all" && e.level !== level) return false;
       if (category !== "all" && e.category !== category) return false;
       if (videoOnly && !CURATED_VIDEOS[e.id]) return false;
-      if (drawnOnly && !e.illus) return false;
+      if (drawnOnly && !e.illus && !e.art) return false;
       if (terms.length) {
         const hay = `${e.name} ${e.equipment} ${e.primaryMuscles.join(" ")} ${e.secondaryMuscles.join(" ")}`.toLowerCase();
         if (!terms.every((t) => hay.includes(t))) return false;
@@ -43,6 +43,7 @@ export default function ExerciseBrowser({
     else
       list.sort((a, b) =>
         Number(!!CURATED_VIDEOS[b.id]) - Number(!!CURATED_VIDEOS[a.id]) ||
+        Number(!!b.art) - Number(!!a.art) ||
         Number(!!b.illus) - Number(!!a.illus) ||
         Number(b.mechanic === "compound") - Number(a.mechanic === "compound") ||
         Number(b.category === "strength") - Number(a.category === "strength") ||

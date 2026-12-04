@@ -8,7 +8,7 @@ import { CURATED_VIDEOS } from "@/data/videos";
 type Tab = "guide" | "drawing" | "photo" | "video";
 
 /** SmartWorkout-style media hero: animated line drawing, photo demo and video in one place. */
-export default function ExerciseMedia({ id, name, drawing, photos, primary, secondary }: { id: string; name: string; drawing: string[]; photos: string[]; primary: string[]; secondary: string[] }) {
+export default function ExerciseMedia({ id, name, art, drawing, photos, primary, secondary }: { id: string; name: string; art: string[]; drawing: string[]; photos: string[]; primary: string[]; secondary: string[] }) {
   const tabs: { key: Tab; label: string }[] = [
     { key: "guide" as Tab, label: "🎯 Guide" },
     ...(drawing.length ? [{ key: "drawing" as Tab, label: "✏️ Animation" }] : []),
@@ -27,7 +27,7 @@ export default function ExerciseMedia({ id, name, drawing, photos, primary, seco
         ))}
       </div>
       {tab === "guide" && (
-        <ExercisePlate name={name} frames={drawing.length ? drawing : photos} line={drawing.length > 0}
+        <ExercisePlate name={name} frames={art.length ? art : drawing.length ? drawing : photos} line={!art.length && drawing.length > 0}
           primary={primary} secondary={secondary} />
       )}
       {tab === "drawing" && <MotionPlayer key="d" images={drawing} name={name} line />}

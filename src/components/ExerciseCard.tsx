@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { ExerciseSummary } from "@/lib/meta";
-import { frames } from "@/lib/meta";
+import { frames, isLineArt } from "@/lib/meta";
 import FavoriteButton from "./FavoriteButton";
 import EquipmentIcon, { EQUIPMENT_LABEL } from "./EquipmentIcon";
 import Anatomy, { bestSide } from "./Anatomy";
@@ -13,15 +13,15 @@ const LEVEL_DOTS: Record<string, number> = { beginner: 1, intermediate: 2, exper
 export default function ExerciseCard({ e, reps }: { e: ExerciseSummary; reps?: string }) {
   const [hover, setHover] = useState(false);
   const [a, b] = frames(e);
-  const line = !!e.illus;
+  const line = isLineArt(e);
   return (
     <Link href={`/exercises/${e.id}`} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
       onFocus={() => setHover(true)} onBlur={() => setHover(false)}
       className="card group overflow-hidden transition hover:-translate-y-0.5 hover:border-accent/60">
-      <div className={`relative aspect-[4/3] bg-white ${line ? "p-3" : ""}`}>
+      <div className={`relative aspect-[4/3] ${e.art ? "bg-[#d8f2fd]" : "bg-white"} ${line ? "p-3" : ""}`}>
         <div className="relative h-full w-full">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={a} alt={e.name} loading="lazy" className="absolute inset-0 h-full w-full object-contain" />
+          <img src={a} alt={e.name} loading="lazy" className={`absolute inset-0 h-full w-full object-contain`} />
           {b && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={b} alt="" loading="lazy" aria-hidden
