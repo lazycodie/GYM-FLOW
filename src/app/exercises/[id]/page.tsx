@@ -68,7 +68,8 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
 
       <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
         <section className="card p-4">
-          <ExerciseMedia id={e.id} name={e.name} art={(e.art ?? []).map(artUrl)} drawing={drawing} photos={photos} primary={e.primaryMuscles} secondary={e.secondaryMuscles} />
+          <ExerciseMedia id={e.id} name={e.name} art={(e.art ?? []).map(artUrl)} drawing={drawing} photos={photos} primary={e.primaryMuscles} secondary={e.secondaryMuscles}
+            muscles={(e.artMuscles ?? []).map((m) => ({ src: muscleArtUrl(m), label: titleCase(m.replace(/_/g, " ")) }))} />
         </section>
 
         <aside className="space-y-6">
@@ -77,7 +78,7 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
             {e.artMuscles?.length ? (
               <div className="grid grid-cols-3 gap-2">
                 {e.artMuscles.slice(0, 6).map((m, i) => (
-                  <figure key={m} className={`overflow-hidden rounded-xl bg-white p-1 text-center ${i === 0 ? "ring-2 ring-hot" : ""}`}>
+                  <figure key={m} className={`overflow-hidden rounded-xl p-1 text-center transition ${i === 0 ? "bg-white ring-2 ring-fuchsia-400 shadow-[0_0_22px_rgba(217,70,239,.65)]" : "bg-white/80 opacity-80"}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={muscleArtUrl(m)} alt={titleCase(m.replace(/_/g, " "))} loading="lazy" className="aspect-square w-full object-contain" />
                     <figcaption className="pb-1 text-[11px] font-semibold leading-tight text-[#1d242c]">{titleCase(m.replace(/_/g, " "))}</figcaption>

@@ -8,7 +8,7 @@ import { CURATED_VIDEOS } from "@/data/videos";
 type Tab = "motion" | "guide" | "drawing" | "photo" | "video";
 
 /** SmartWorkout-style media hero: animated line drawing, photo demo and video in one place. */
-export default function ExerciseMedia({ id, name, art, drawing, photos, primary, secondary }: { id: string; name: string; art: string[]; drawing: string[]; photos: string[]; primary: string[]; secondary: string[] }) {
+export default function ExerciseMedia({ id, name, art, drawing, photos, primary, secondary, muscles = [] }: { id: string; name: string; art: string[]; drawing: string[]; photos: string[]; primary: string[]; secondary: string[]; muscles?: { src: string; label: string }[] }) {
   // Looping start ↔ finish animation from the best pictures available (colour art → line art → photos).
   const motion = art.length > 1 ? art : drawing.length > 1 ? drawing : photos;
   const tabs: { key: Tab; label: string }[] = [
@@ -29,7 +29,20 @@ export default function ExerciseMedia({ id, name, art, drawing, photos, primary,
           </button>
         ))}
       </div>
-      {tab === "motion" && <MotionPlayer key="m" images={motion} name={name} line={!art.length && drawing.length > 1} />}
+      {tab === "motion" && (
+        <div className="relative">
+          {muscles.length > 0 && (
+            <div className="pointer-events-none absolute inset-x-0 top-3 z-10 flex justify-center gap-2 px-12" aria-hidden>
+              {muscles.slice(0, 5).map((m, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={m.src} src={m.src} alt="" title={m.label}
+                  className={`h-14 w-14 rounded-lg bg-white object-contain sm:h-16 sm:w-16 ${i === 0 ? "ring-2 ring-fuchsia-400 shadow-[0_0_18px_rgba(217,70,239,.8)]" : "opacity-60"}`} />
+              ))}
+            </div>
+          )}
+          <MotionPlayer key="m" images={motion} name={name} line={!art.length && drawing.length > 1} />
+        </div>
+      )}
       {tab === "guide" && (
         <ExercisePlate name={name} frames={art.length ? art : drawing.length ? drawing : photos} line={!art.length && drawing.length > 0}
           primary={primary} secondary={secondary} />

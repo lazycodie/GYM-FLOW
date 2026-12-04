@@ -151,6 +151,14 @@ export default function Anatomy({
     <div className={`relative ${className}`}>
       <svg viewBox={viewBox} className="h-full w-full" role="img"
         aria-label={label ?? `Muscle map${primary.length ? `: ${primary.join(", ")}` : ""}`}>
+        {tone === "dark" && (
+          <defs>
+            <filter id="gf-glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3.2" result="b" />
+              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+        )}
         {single && (
           <defs><clipPath id={`clip-${side}`}><rect x={side === "front" ? 0 : 267} y={0} width={268} height={462} /></clipPath></defs>
         )}
@@ -159,6 +167,7 @@ export default function Anatomy({
         {B.empty.map((d, i) => <path key={"e" + i} d={d} fill={C.disabled} />)}
         {B.muscles.map(([m, d], i) => (
           <path key={"m" + i} d={d} fill={fill(m)} stroke={tone === "light" ? "#ffffff" : "var(--bg)"} strokeWidth={0.7}
+            filter={tone === "dark" && p.includes(m) ? "url(#gf-glow)" : undefined}
             style={{ transition: "fill .15s" }} />
         ))}
         </g>

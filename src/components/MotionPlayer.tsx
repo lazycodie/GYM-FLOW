@@ -47,7 +47,7 @@ export default function MotionPlayer({ images, name, compact = false, line = fal
         ))}
         {!compact && (
           <>
-            <span className="absolute left-3 top-3 rounded-md bg-black/75 px-2 py-1 text-xs font-medium">
+            <span className="absolute bottom-3 left-3 rounded-md bg-black/75 px-2 py-1 text-xs font-medium text-white">
               {frame === 0 ? "Start position" : "Finish position"}
             </span>
             <div className="absolute inset-x-0 bottom-0 h-1 bg-black/20">
